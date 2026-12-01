@@ -1,0 +1,5 @@
+T42–45 Ruby: 18 runs, 9267 assertions, 0 failures, 0 errors, 0 skips.
+T45 Python unittest: 3 tests passed.
+T44 Lipschitz: 4 x 105 positive exact Bernstein coefficients replayed.
+T45 19 LP cases, 6 exact-prior + outward interval/analytic mesh certificates; fixed-policy replay byte identical.
+T44 input ZIP manifest all files matched. No all-history/remote CI.

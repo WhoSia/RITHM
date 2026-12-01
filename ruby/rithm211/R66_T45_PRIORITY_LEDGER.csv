@@ -1,0 +1,9 @@
+unit,L,E,C,G,N,S,M,V,priority,decision
+full_fiber_finite_action_expected_regret,.99,.98,.98,.76,.42,.99,.97,.86,P0,retain_certified_bounds
+measurement_cost_break_even,.98,.97,.98,.70,.35,.98,.96,.81,P1,retain_normalized_cost_only
+persistent_shock_reset_transport_failure,.99,.98,.99,.82,.55,.99,.98,.94,P0,manuscript_core_candidate
+linked_temporal_sensor_finite_sample,.93,.25,.35,.86,.58,.92,.86,.95,P0,next_T46
+response_drift_and_learning,.92,.28,.40,.90,.53,.88,.83,.89,P0,next_T46
+independent_source_admission,.95,.27,.40,.90,.55,.90,.84,.96,P0,scientific_gate
+prior_art_theorem_comparison,.95,.43,.50,.84,.43,.94,.85,.93,P0,novelty_gate
+continuous_action_finite_sample_solver,.89,.28,.45,.82,.40,.88,.80,.75,P1,after_dynamic_validation
