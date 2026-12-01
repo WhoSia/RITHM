@@ -1,0 +1,287 @@
+[
+  {
+    "key": "0_0_0",
+    "dose": 0.0,
+    "n": 0,
+    "joint": false,
+    "lp": 0.05499027639991995,
+    "exact_prior_lower": 0.05499027638863825,
+    "support": 2,
+    "validation_grid_max": 0.0549902764810844,
+    "where": [
+      2.7142857142857144,
+      7.612244897959187
+    ],
+    "mesh_allowance": 0.007907142857142856
+  },
+  {
+    "key": "0.25_5_0",
+    "dose": 0.25,
+    "n": 5,
+    "joint": false,
+    "lp": 0.05346556683575394,
+    "exact_prior_lower": 0.053465566835314664,
+    "support": 2,
+    "validation_grid_max": 0.05346556685840132,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008016373231309284
+  },
+  {
+    "key": "0.25_5_1",
+    "dose": 0.25,
+    "n": 5,
+    "joint": true,
+    "lp": 0.05219382921999928,
+    "exact_prior_lower": 0.05219383006730679,
+    "support": 2,
+    "validation_grid_max": 0.052193830974902385,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008356798363699194
+  },
+  {
+    "key": "0.25_10_0",
+    "dose": 0.25,
+    "n": 10,
+    "joint": false,
+    "lp": 0.05214896789691029,
+    "exact_prior_lower": 0.05214896816250007,
+    "support": 2,
+    "validation_grid_max": 0.05214896897564914,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008061617933712108
+  },
+  {
+    "key": "0.25_10_1",
+    "dose": 0.25,
+    "n": 10,
+    "joint": true,
+    "lp": 0.049870291694259945,
+    "exact_prior_lower": 0.04987029444665125,
+    "support": 2,
+    "validation_grid_max": 0.049870301370809264,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008543051772910574
+  },
+  {
+    "key": "0.25_20_0",
+    "dose": 0.25,
+    "n": 20,
+    "joint": false,
+    "lp": 0.05005738889447588,
+    "exact_prior_lower": 0.05005738931708349,
+    "support": 2,
+    "validation_grid_max": 0.050057391077046993,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008125603605475713
+  },
+  {
+    "key": "0.25_20_1",
+    "dose": 0.25,
+    "n": 20,
+    "joint": true,
+    "lp": 0.04629257065685817,
+    "exact_prior_lower": 0.04629257760137678,
+    "support": 2,
+    "validation_grid_max": 0.0462926057755091,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008806453870255533
+  },
+  {
+    "key": "0.5_5_0",
+    "dose": 0.5,
+    "n": 5,
+    "joint": false,
+    "lp": 0.05079173708666174,
+    "exact_prior_lower": 0.05079173707173905,
+    "support": 2,
+    "validation_grid_max": 0.05079173709766574,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.0081047324578661
+  },
+  {
+    "key": "0.5_5_1",
+    "dose": 0.5,
+    "n": 5,
+    "joint": true,
+    "lp": 0.047426252055843235,
+    "exact_prior_lower": 0.047426252153831484,
+    "support": 2,
+    "validation_grid_max": 0.04742625276640541,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.00914665893917708
+  },
+  {
+    "key": "0.5_10_0",
+    "dose": 0.5,
+    "n": 10,
+    "joint": false,
+    "lp": 0.04801798950338333,
+    "exact_prior_lower": 0.048017989689785524,
+    "support": 2,
+    "validation_grid_max": 0.048017990360527445,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008186576750269554
+  },
+  {
+    "key": "0.5_10_1",
+    "dose": 0.5,
+    "n": 10,
+    "joint": true,
+    "lp": 0.04157232170276621,
+    "exact_prior_lower": 0.04157232247208618,
+    "support": 2,
+    "validation_grid_max": 0.04157232702502654,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.009660083311135218
+  },
+  {
+    "key": "0.5_20_0",
+    "dose": 0.5,
+    "n": 20,
+    "joint": false,
+    "lp": 0.04387054945108334,
+    "exact_prior_lower": 0.043870549929622055,
+    "support": 2,
+    "validation_grid_max": 0.04387055098648065,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008302322058589348
+  },
+  {
+    "key": "0.5_20_1",
+    "dose": 0.5,
+    "n": 20,
+    "joint": true,
+    "lp": 0.03498822432107924,
+    "exact_prior_lower": 0.03498822876441957,
+    "support": 2,
+    "validation_grid_max": 0.034988263008221554,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.010386175021211305
+  },
+  {
+    "key": "1_5_0",
+    "dose": 1.0,
+    "n": 5,
+    "joint": false,
+    "lp": 0.045405103161047844,
+    "exact_prior_lower": 0.04540510316045847,
+    "support": 2,
+    "validation_grid_max": 0.045405103171941276,
+    "where": [
+      2.7142857142857144,
+      7.612244897959187
+    ],
+    "mesh_allowance": 0.008259828864012225
+  },
+  {
+    "key": "1_5_1",
+    "dose": 1.0,
+    "n": 5,
+    "joint": true,
+    "lp": 0.031309515651914116,
+    "exact_prior_lower": 0.03130951564687295,
+    "support": 2,
+    "validation_grid_max": 0.031428857008389745,
+    "where": [
+      3.9614285714285713,
+      27.08370816326531
+    ],
+    "mesh_allowance": 0.011613934048791028
+  },
+  {
+    "key": "1_10_0",
+    "dose": 1.0,
+    "n": 10,
+    "joint": false,
+    "lp": 0.0403816597604407,
+    "exact_prior_lower": 0.04038165975989098,
+    "support": 2,
+    "validation_grid_max": 0.04038165976757879,
+    "where": [
+      2.7142857142857144,
+      7.612244897959187
+    ],
+    "mesh_allowance": 0.008405916191316727
+  },
+  {
+    "key": "1_10_1",
+    "dose": 1.0,
+    "n": 10,
+    "joint": true,
+    "lp": 0.024771490143046422,
+    "exact_prior_lower": 0.024771490161583875,
+    "support": 2,
+    "validation_grid_max": 0.024915550577275465,
+    "where": [
+      2.92,
+      11.022399999999998
+    ],
+    "mesh_allowance": 0.013149337233256828
+  },
+  {
+    "key": "1_20_0",
+    "dose": 1.0,
+    "n": 20,
+    "joint": false,
+    "lp": 0.03302093872709791,
+    "exact_prior_lower": 0.033020938758210786,
+    "support": 2,
+    "validation_grid_max": 0.03302094093044356,
+    "where": [
+      4.0,
+      28.0
+    ],
+    "mesh_allowance": 0.008612514870881594
+  },
+  {
+    "key": "1_20_1",
+    "dose": 1.0,
+    "n": 20,
+    "joint": true,
+    "lp": 0.01965720744838133,
+    "exact_prior_lower": 0.01965721164631711,
+    "support": 2,
+    "validation_grid_max": 0.01971511436855549,
+    "where": [
+      3.0164285714285715,
+      12.601486734693886
+    ],
+    "mesh_allowance": 0.0153207252404392
+  }
+]
