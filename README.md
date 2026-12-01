@@ -1,5 +1,9 @@
 # RITHM — Route-choice Inertia and Traffic Hysteresis Modeling
 
+## Latest 2.11 research handoff — T44 (2026-12-02)
+
+**RITHM-2.11 R66-T44**: [intervention information and finite-sample decision](ruby/rithm211/RITHM_R66_T44_INTERVENTION_INFORMATION_20261202.md) · [priority ledger](ruby/rithm211/R66_T44_PRIORITY_LEDGER.csv). Deterministic continuous-dose full-fiber minimax regret certified in [0.054911236054,0.054911263615] at near-optimal dose .121579; 216 exact endpoint-comparison Bernstein coefficients. Same-u different-v worlds imply irreducible marginal-only randomized regret >=.000111048643 even with adaptive probe doses under iid reset. Exact binary endpoint n50 full-probe risks marginal .0217594 / joint .0024416; full-fiber confidence-to-policy bound valid but loose. T42–44 local15/8836 pass. T45 practical full-fiber finite-sample risk, measurement costs, response drift, independent evidence and theorem-level prior art. 2.11 OPEN, scientific and Drive custody HOLD.
+
 ## Latest 2.11 research handoff — T43 (2026-12-02)
 
 **RITHM-2.11 R66-T43**: [sharp moment-constrained transport](ruby/rithm211/RITHM_R66_T43_SHARP_MOMENTS_20261202.md) · [priority ledger](ruby/rithm211/R66_T43_PRIORITY_LEDGER.csv). Exact joint inverse moment fiber via degree-four Hausdorff conditions; fixed endpoint laws attain sharp stationary welfare bounds for every dose, certified with 60 positive exact Bernstein coefficients. Full release cost [1.558342,1.841960] vs baseline1.65; binary full-fiber minimax regret .062037, release probability .323175, worst-cost minimizer zero dose. Nonzero exogenous dose and linked switch moments identify both inverse moments under fresh iid Q and unchanged response. T42+43 local10/8506 pass; no historical/CI/independent data clearance. T44 continuous-dose regret, finite-sample measurement value, response drift and independent evidence. 2.11 OPEN; scientific HOLD.
