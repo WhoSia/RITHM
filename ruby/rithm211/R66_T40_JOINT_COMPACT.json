@@ -1,0 +1,40 @@
+{
+  "aggregate_only": true,
+  "source_sha256": "e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953",
+  "sessions": 24,
+  "targets": 5616,
+  "independent_logloss": 1.999613783678975,
+  "results": [
+    {
+      "strength": 3,
+      "joint_logloss": 2.0187357913674138,
+      "joint_minus_independent": 0.019122007688438858,
+      "joint_better_sessions": 5,
+      "paired_fold_resampling95": [
+        0.009931646953113465,
+        0.028214282285924003
+      ]
+    },
+    {
+      "strength": 12,
+      "joint_logloss": 2.012050232133371,
+      "joint_minus_independent": 0.012436448454396435,
+      "joint_better_sessions": 7,
+      "paired_fold_resampling95": [
+        0.004751457977312384,
+        0.020091204581044204
+      ]
+    },
+    {
+      "strength": 48,
+      "joint_logloss": 2.005439411681864,
+      "joint_minus_independent": 0.0058256280028894936,
+      "joint_better_sessions": 8,
+      "paired_fold_resampling95": [
+        -0.0006801183195497643,
+        0.012216023003478849
+      ]
+    }
+  ],
+  "local_full_sha256": "a1c678e6886043b8a9a4f81298117ccf2b0f40afc39d754743f83ced2d0153c3"
+}
