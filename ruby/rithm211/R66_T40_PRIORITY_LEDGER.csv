@@ -1,0 +1,10 @@
+state,topic,L,E,C,G,N,S,M,V,gate
+T40-A,individual gate nonreset observational equivalence,.99,.97,1,.72,.49,.99,.97,.72,CORE
+T40-B,pooled versus paired opportunity measurement,.99,.97,1,.63,.53,.99,.97,.69,CORE
+T40-C,response drift sufficient sign robustness,.96,.96,1,.69,.23,.97,.91,.70,SUPPORT
+T40-D,held-session directional count rival,.96,.91,.96,.48,.26,.95,.88,.72,BASELINE
+T41-A,finite sample paired versus pooled measurement decision regret,.99,.60,.55,.70,.59,.99,.97,.60,READY
+T41-B,heterogeneous individual gates and shared transport constraints,.99,.55,.50,.78,.62,.99,.97,.59,READY
+T41-C,independent cohort frozen source admission,.99,.45,.45,.75,.45,.98,.96,.55,PREPARE
+T41-D,revision protocol and dynamic counterfactual theorem-level comparison,.99,.65,.60,.70,.40,.99,.96,.68,READY
+T41-E,matched autonomous actor and aggregate forecasts,.97,.70,.65,.55,.43,.97,.92,.65,READY
