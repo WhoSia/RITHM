@@ -1,0 +1,8 @@
+{
+  "synthetic_only": true,
+  "role_multiset_worlds": 441,
+  "joint_laws": 441,
+  "gate_count_laws": 15,
+  "switch_count_laws": 9,
+  "full_local_sha256": "2d19f64e682dcede21324c687fd2883036dafaf291b5acf838451328f9236847"
+}
