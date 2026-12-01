@@ -31,6 +31,12 @@ module RithmT40
         binomial(n,theta).each_with_index{|a,i|binomial(N-n,1-theta).each_with_index{|b,j|z[i+j]+=w*a*b}}
       end;z
     end
+    # Gate count and current occupancy must be paired, not separately pooled.
+    def gate_covariance(pi,theta)
+      mean=pi.each_with_index.sum{|w,n|w*n}
+      eg=pi.each_with_index.sum{|w,n|w*(n*theta+(N-n)*(1-theta))}
+      pi.each_with_index.sum{|w,n|w*(n-mean)*(n*theta+(N-n)*(1-theta)-eg)}
+    end
     # Poisson bias equation, with stationary mean zero; perturbation bound span(h)*TV.
     def bias(p,c)
       pi=G.stationary(p);j=S.dot(pi,c);n=c.size
@@ -42,7 +48,7 @@ module RithmT40
         p=kernel(1r/2,k,0);pi=G.stationary(p);j=S.dot(pi,C)
         worlds=[3r/10,1r/2,7r/10].map do |t|
           r=kernel(t,k,1);v=G.stationary(r);gap=S.dot(v,C)-j;h=bias(r,C);span=h.max-h.min
-          {theta:t.to_f,stationary_cost:S.dot(v,C).to_f,gap:gap.to_f,h40:S.dot(pi,S.values(r,C,40)).to_f,bias_span:span.to_f,
+          {theta:t.to_f,gate_occupancy_covariance:gate_covariance(pi,t).to_f,stationary_cost:S.dot(v,C).to_f,gap:gap.to_f,h40:S.dot(pi,S.values(r,C,40)).to_f,bias_span:span.to_f,
            sufficient_response_error_radius:(gap.abs/(N*span)).to_f}
         end
         {feedback:k.to_f,baseline_cost:j.to_f,baseline_h40:(40*j).to_f,pooled_gate_law_equal:pooled_gate_count(pi,3r/10)==pooled_gate_count(pi,7r/10),worlds:worlds}
