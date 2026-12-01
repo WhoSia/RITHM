@@ -1,0 +1,9 @@
+unit,L,E,C,G,N,S,M,V,priority,decision
+joint_inverse_moment_fiber,.99,.98,.99,.84,.36,.99,.98,.75,P0,retain_exact_theorem
+sharp_stationary_welfare_all_doses,.99,.98,.99,.76,.49,.99,.98,.83,P0,manuscript_core_candidate
+positive_dose_joint_switch_identification,.98,.96,.98,.72,.44,.99,.96,.79,P0,measurement_bridge
+continuous_dose_minimax_regret,.87,.20,.35,.84,.48,.86,.81,.83,P0,next_T44
+finite_sample_dose_design,.88,.20,.35,.85,.53,.86,.83,.85,P0,next_T44
+independent_source_admission,.89,.27,.40,.90,.55,.89,.81,.93,P0,scientific_gate
+prior_art_theorem_comparison,.95,.40,.50,.84,.45,.94,.85,.92,P0,novelty_gate
+paper_I_ADMIN_revisions,.96,.85,.82,.70,.45,.90,.65,.75,P2,separate_track
