@@ -1,0 +1,10 @@
+state,topic,L,E,C,G,N,S,M,V,gate
+T41-A,two-world finite sample paired regret,.98,.96,1,.48,.37,.98,.90,.69,SUPPORT
+T41-B,localized state-dependent paired measurement failure,.99,.97,1,.65,.50,.99,.96,.70,CORE
+T41-C,outcome-linked covariance and route-specific decision measurement,.99,.97,1,.66,.49,.99,.96,.68,CORE
+T41-D,heterogeneous one-step joint factor identification,.99,.97,1,.72,.52,.99,.97,.57,CORE
+T42-A,dependence robustness and shared latent shocks,.99,.55,.50,.78,.60,.99,.97,.55,READY
+T42-B,persistent actor heterogeneity and transport failure,.99,.55,.50,.78,.59,.99,.96,.56,READY
+T42-C,independent evidence and frozen evaluation,.99,.45,.45,.75,.45,.98,.96,.55,PREPARE
+T42-D,Poisson multinomial factor identification prior art,.99,.60,.55,.70,.40,.99,.96,.58,READY
+T42-E,matched autonomous micro and aggregate models,.97,.70,.65,.55,.43,.97,.92,.65,READY
