@@ -7,6 +7,9 @@ class TestR66T40Individual < Minitest::Test
       p=I.kernel(3r/10,k,0);assert_equal p,I.kernel(7r/10,k,0)
       pi=G.stationary(p);assert_equal pi.reverse,pi
       assert_equal I.pooled_gate_count(pi,3r/10),I.pooled_gate_count(pi,7r/10)
+      var=pi.each_with_index.sum{|w,n|w*(n-3)**2}
+      assert_equal -2*var/5,I.gate_covariance(pi,3r/10)
+      assert_equal 2*var/5,I.gate_covariance(pi,7r/10)
       j=S.dot(pi,I::C)
       assert_operator S.dot(G.stationary(I.kernel(3r/10,k,1)),I::C),:>,j
       assert_operator S.dot(G.stationary(I.kernel(7r/10,k,1)),I::C),:<,j
