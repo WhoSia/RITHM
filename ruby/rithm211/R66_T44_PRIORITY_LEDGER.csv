@@ -1,0 +1,9 @@
+unit,L,E,C,G,N,S,M,V,priority,decision
+continuous_deterministic_minimax_regret,.99,.99,.99,.76,.53,.99,.98,.88,P0,retain_certified_near_optimum
+same_marginal_adaptive_dose_irreducible_regret,.99,.98,.99,.82,.58,.99,.98,.90,P0,manuscript_core_candidate
+finite_sample_endpoint_joint_sensor,.98,.97,.99,.55,.36,.98,.95,.65,P1,retain_restricted_comparison
+uniform_finite_sample_certificate,.98,.94,.98,.76,.32,.98,.91,.62,P1,valid_but_loose
+full_fiber_finite_sample_decision_and_cost,.94,.25,.35,.90,.56,.90,.85,.92,P0,next_T45
+response_drift_and_time_dependence,.92,.28,.40,.90,.53,.88,.83,.89,P0,next_T45
+independent_source_admission,.95,.27,.40,.90,.55,.90,.84,.95,P0,scientific_gate
+prior_art_theorem_comparison,.95,.40,.50,.84,.45,.94,.85,.93,P0,novelty_gate
