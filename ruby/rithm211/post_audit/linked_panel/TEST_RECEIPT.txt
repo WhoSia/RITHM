@@ -1,0 +1,9 @@
+test_exhaustive (test_analyze.TestDecomposition.test_exhaustive) ... ok
+test_invalid (test_analyze.TestDecomposition.test_invalid) ... ok
+test_phase_null_exact (test_analyze.TestDecomposition.test_phase_null_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.166s
+
+OK
+JSON replay byte identical
