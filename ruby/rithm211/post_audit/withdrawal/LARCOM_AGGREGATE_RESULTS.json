@@ -1,0 +1,160 @@
+{
+  "source": "third-party derived daily aggregate; no original individual panel",
+  "outcome": "reported modal-route share",
+  "roster": {
+    "control": 4996,
+    "treat": 12346
+  },
+  "pre": {
+    "control": 0.9029890579129971,
+    "treat": 0.8106404233489929
+  },
+  "post": {
+    "control": 0.8847744862556712,
+    "treat": 0.7350963874939251
+  },
+  "pre_gap": -0.09234863456400413,
+  "post_gap": -0.14967809876174604,
+  "did": -0.05732946419774191,
+  "did_exact": "-5304175/92520924",
+  "pre_placebo": -0.01922065758876338,
+  "post_prefix_did": {
+    "1": -0.07746704950763354,
+    "2": -0.057431338450532554,
+    "3": -0.05345195212274361,
+    "6": -0.05732946419774191
+  },
+  "during_missing_bounds": {
+    "control": [
+      0.8788030424339471,
+      1.0
+    ],
+    "treat": [
+      0.06844322047626762,
+      0.21691236027863275
+    ]
+  },
+  "daily": [
+    {
+      "day": 1,
+      "phase": "pre",
+      "control": 0.8979183346677342,
+      "treat": 0.8115179005345861
+    },
+    {
+      "day": 2,
+      "phase": "pre",
+      "control": 0.8955164131305045,
+      "treat": 0.8083589826664507
+    },
+    {
+      "day": 3,
+      "phase": "pre",
+      "control": 0.8989191353082466,
+      "treat": 0.8220476267617042
+    },
+    {
+      "day": 4,
+      "phase": "pre",
+      "control": 0.9099279423538831,
+      "treat": 0.8163777741778714
+    },
+    {
+      "day": 5,
+      "phase": "pre",
+      "control": 0.9047237790232185,
+      "treat": 0.8229386035963066
+    },
+    {
+      "day": 8,
+      "phase": "pre",
+      "control": 0.9067253803042434,
+      "treat": 0.8360602624331768
+    },
+    {
+      "day": 9,
+      "phase": "pre",
+      "control": 0.9047237790232185,
+      "treat": 0.7628381662076786
+    },
+    {
+      "day": 10,
+      "phase": "pre",
+      "control": 0.8913130504403523,
+      "treat": 0.8141098331443383
+    },
+    {
+      "day": 11,
+      "phase": "pre",
+      "control": 0.9087269815852682,
+      "treat": 0.8126518710513526
+    },
+    {
+      "day": 12,
+      "phase": "pre",
+      "control": 0.8803042433947158,
+      "treat": 0.8108699173821481
+    },
+    {
+      "day": 15,
+      "phase": "pre",
+      "control": 0.9135308246597278,
+      "treat": 0.8120848857929693
+    },
+    {
+      "day": 16,
+      "phase": "pre",
+      "control": 0.9235388310648519,
+      "treat": 0.7978292564393326
+    },
+    {
+      "day": 17,
+      "phase": "during",
+      "control": 1.0,
+      "treat": 0.05691699604743083
+    },
+    {
+      "day": 18,
+      "phase": "during",
+      "control": 1.0,
+      "treat": 0.10214560792224464
+    },
+    {
+      "day": 19,
+      "phase": "post",
+      "control": 0.8851080864691754,
+      "treat": 0.7152924023975377
+    },
+    {
+      "day": 22,
+      "phase": "post",
+      "control": 0.8797037630104083,
+      "treat": 0.7499595010529726
+    },
+    {
+      "day": 23,
+      "phase": "post",
+      "control": 0.8903122497998399,
+      "treat": 0.75247043576867
+    },
+    {
+      "day": 24,
+      "phase": "post",
+      "control": 0.8947157726180944,
+      "treat": 0.7370808358982667
+    },
+    {
+      "day": 25,
+      "phase": "post",
+      "control": 0.8817053642914331,
+      "treat": 0.7348938927587882
+    },
+    {
+      "day": 26,
+      "phase": "post",
+      "control": 0.877101681345076,
+      "treat": 0.7208812570873158
+    }
+  ],
+  "inference": "descriptive take-up-defined groups; no randomization, standard error, or causal ATT claim"
+}

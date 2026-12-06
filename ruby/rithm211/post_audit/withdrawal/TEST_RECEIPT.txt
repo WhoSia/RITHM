@@ -1,0 +1,3 @@
+Ruby aggregate 7 tests / 16 assertions PASS
+Previous withdrawal panel 8 tests / 12 assertions PASS
+JSON deterministic cmp PASS
