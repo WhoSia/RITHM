@@ -1,0 +1,11 @@
+Run options: --seed 999
+
+# Running:
+
+..
+
+Finished in 0.044100s, 45.3515 runs/s, 11677.9990 assertions/s.
+
+2 runs, 515 assertions, 0 failures, 0 errors, 0 skips
+exact overlap factorization PASS k=1,2,3
+MC fixed-seed replay PASS
