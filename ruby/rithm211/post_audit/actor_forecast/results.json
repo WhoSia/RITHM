@@ -1,0 +1,309 @@
+{
+  "contrasts": {
+    "recency_frailty minus population": {
+      "brier": {
+        "ci": [
+          -0.0044373353334836345,
+          0.0013763721245691341
+        ],
+        "delta": -0.0015413233924794166,
+        "sessions_better": 13
+      },
+      "cost_mae": {
+        "ci": [
+          -0.003203490516458069,
+          0.007621518051834067
+        ],
+        "delta": 0.002159007262143684,
+        "sessions_better": 13
+      },
+      "cost_mse": {
+        "ci": [
+          -0.00970626549082334,
+          -0.00042098803902192487
+        ],
+        "delta": -0.004794796976764044,
+        "sessions_better": 16
+      },
+      "logloss": {
+        "ci": [
+          -0.008694814157969926,
+          0.006756637414779353
+        ],
+        "delta": -0.0011565213664518719,
+        "sessions_better": 12
+      }
+    },
+    "recency_mean_matched minus population": {
+      "brier": {
+        "ci": [
+          -0.0038204987297974233,
+          0.001803863102991327
+        ],
+        "delta": -0.0010095474689456457,
+        "sessions_better": 13
+      },
+      "cost_mae": {
+        "ci": [
+          0.006789480501185356,
+          0.01858638665127788
+        ],
+        "delta": 0.012606610153136492,
+        "sessions_better": 5
+      },
+      "cost_mse": {
+        "ci": [
+          -0.00650402299999907,
+          0.0029937310852457895
+        ],
+        "delta": -0.0015189448448314953,
+        "sessions_better": 14
+      },
+      "logloss": {
+        "ci": [
+          -0.00613824507381354,
+          0.008937053204049566
+        ],
+        "delta": 0.0011787070803352857,
+        "sessions_better": 12
+      }
+    },
+    "stable_frailty minus population": {
+      "brier": {
+        "ci": [
+          -0.01020407708464248,
+          0.0003097174336204486
+        ],
+        "delta": -0.004756885659698479,
+        "sessions_better": 15
+      },
+      "cost_mae": {
+        "ci": [
+          -0.011648164407610314,
+          0.0053826049402946625
+        ],
+        "delta": -0.0028668640447234947,
+        "sessions_better": 15
+      },
+      "cost_mse": {
+        "ci": [
+          -0.016350982986302325,
+          -0.0017230925484289941
+        ],
+        "delta": -0.00863167835208617,
+        "sessions_better": 18
+      },
+      "logloss": {
+        "ci": [
+          -0.019277298747093833,
+          0.005979052895399133
+        ],
+        "delta": -0.007084513151509468,
+        "sessions_better": 14
+      }
+    },
+    "stable_frailty minus recency_frailty": {
+      "brier": {
+        "ci": [
+          -0.0066320656136861665,
+          -0.00044056969148393844
+        ],
+        "delta": -0.0032155622672190623,
+        "sessions_better": 19
+      },
+      "cost_mae": {
+        "ci": [
+          -0.009303275091812278,
+          -0.0015180401308823141
+        ],
+        "delta": -0.005025871306867179,
+        "sessions_better": 16
+      },
+      "cost_mse": {
+        "ci": [
+          -0.007481495159765425,
+          -0.000612473733430317
+        ],
+        "delta": -0.0038368813753221257,
+        "sessions_better": 18
+      },
+      "logloss": {
+        "ci": [
+          -0.013167304122372622,
+          0.0010974687287921491
+        ],
+        "delta": -0.005927991785057596,
+        "sessions_better": 16
+      }
+    },
+    "stable_frailty minus static_prior": {
+      "brier": {
+        "ci": [
+          -0.01457445144715904,
+          -0.001516880939675501
+        ],
+        "delta": -0.007676192477828826,
+        "sessions_better": 14
+      },
+      "cost_mae": {
+        "ci": [
+          -0.04484969774361589,
+          -0.024086146545455395
+        ],
+        "delta": -0.034098623764493845,
+        "sessions_better": 22
+      },
+      "cost_mse": {
+        "ci": [
+          -0.026884770314789745,
+          -0.0067876797499810205
+        ],
+        "delta": -0.016490210380607176,
+        "sessions_better": 19
+      },
+      "logloss": {
+        "ci": [
+          -0.028827027883351487,
+          0.0005955403945428799
+        ],
+        "delta": -0.014490904381725631,
+        "sessions_better": 15
+      }
+    },
+    "stable_mean_matched minus population": {
+      "brier": {
+        "ci": [
+          -0.009319757189504445,
+          0.0009514920797023618
+        ],
+        "delta": -0.0039638774939741205,
+        "sessions_better": 14
+      },
+      "cost_mae": {
+        "ci": [
+          0.004145430635641074,
+          0.023518333060765444
+        ],
+        "delta": 0.013969165389783753,
+        "sessions_better": 5
+      },
+      "cost_mse": {
+        "ci": [
+          -0.009654371093028804,
+          0.004599831634225899
+        ],
+        "delta": -0.0023304540730626952,
+        "sessions_better": 14
+      },
+      "logloss": {
+        "ci": [
+          -0.01440076091963173,
+          0.009629689287759797
+        ],
+        "delta": -0.0027638976069191876,
+        "sessions_better": 14
+      }
+    },
+    "static_prior minus population": {
+      "brier": {
+        "ci": [
+          0.0003801322111898993,
+          0.005583860312981011
+        ],
+        "delta": 0.002919306818130347,
+        "sessions_better": 8
+      },
+      "cost_mae": {
+        "ci": [
+          0.02886208775505505,
+          0.033473324474469685
+        ],
+        "delta": 0.031231759719770352,
+        "sessions_better": 0
+      },
+      "cost_mse": {
+        "ci": [
+          0.004229460984117773,
+          0.011350815154396517
+        ],
+        "delta": 0.007858532028521006,
+        "sessions_better": 4
+      },
+      "logloss": {
+        "ci": [
+          0.001655556483425092,
+          0.013284819969606907
+        ],
+        "delta": 0.007406391230216164,
+        "sessions_better": 6
+      }
+    }
+  },
+  "individual_switch_scores": {
+    "population": {
+      "brier": 0.1823722092100483,
+      "logloss": 0.5466588498263519
+    },
+    "recency_frailty": {
+      "brier": 0.17122391565454975,
+      "logloss": 0.5160934830240175
+    },
+    "stable_frailty": {
+      "brier": 0.1686617187462336,
+      "logloss": 0.5066304010850312
+    },
+    "static_prior": {
+      "brier": 0.1831298282345674,
+      "logloss": 0.5486334034754806
+    }
+  },
+  "population_replay_max_error": 3.885780586188048e-16,
+  "scope": "LOSO population estimation, same observer targets; extra labeled past choices within block available to adaptive models, not equal-information to aggregate baseline. Fixed N(0,1) discrete frailty grid -3..3; recency discount .8; no future choices, no fit of grid/discount on held outcomes. Reused dataset; bootstrap fixed OOF scores, no causal state identification.",
+  "scores": {
+    "population": {
+      "brier": 0.7116872426960096,
+      "cost_bias": 0.04546740564957664,
+      "cost_mae": 0.46246146936910204,
+      "cost_mse": 0.5174394355807135,
+      "logloss": 1.4057840476066377
+    },
+    "recency_frailty": {
+      "brier": 0.7101459193035301,
+      "cost_bias": 0.05556948376829266,
+      "cost_mae": 0.46462047663124567,
+      "cost_mse": 0.5126446386039493,
+      "logloss": 1.4046275262401855
+    },
+    "recency_mean_matched": {
+      "brier": 0.7106776952270639,
+      "cost_bias": 0.071163703455309,
+      "cost_mae": 0.47506807952223845,
+      "cost_mse": 0.5159204907358816,
+      "logloss": 1.4069627546869727
+    },
+    "stable_frailty": {
+      "brier": 0.7069303570363111,
+      "cost_bias": 0.042275367854552943,
+      "cost_mae": 0.4595946053243785,
+      "cost_mse": 0.5088077572286271,
+      "logloss": 1.3986995344551285
+    },
+    "stable_mean_matched": {
+      "brier": 0.7077233652020354,
+      "cost_bias": 0.07116521217916567,
+      "cost_mae": 0.4764306347588858,
+      "cost_mse": 0.5151089815076505,
+      "logloss": 1.4030201499997184
+    },
+    "static_prior": {
+      "brier": 0.7146065495141399,
+      "cost_bias": 0.09810283527255033,
+      "cost_mae": 0.4936932290888723,
+      "cost_mse": 0.5252979676092343,
+      "logloss": 1.413190438836854
+    }
+  },
+  "sessions": 24,
+  "source_sha256": "e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953",
+  "targets": 5472
+}
