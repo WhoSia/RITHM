@@ -1,0 +1,128 @@
+{
+  "contrast": {
+    "comparison": "stable_tilt minus stable",
+    "metrics": {
+      "brier": {
+        "ci": [
+          -3.798555574004043e-05,
+          0.00011847851439737342
+        ],
+        "delta": 3.6851822378840736e-05,
+        "sessions_better": 11
+      },
+      "cost_mae": {
+        "ci": [
+          -0.002088171466159112,
+          -0.0007555115688600877
+        ],
+        "delta": -0.001462107414849416,
+        "sessions_better": 20
+      },
+      "cost_mse": {
+        "ci": [
+          -0.0002862526091891275,
+          0.00021289588580864253
+        ],
+        "delta": -5.121674510094598e-05,
+        "sessions_better": 13
+      },
+      "logloss": {
+        "ci": [
+          -6.20598903558566e-05,
+          0.0004558222794499969
+        ],
+        "delta": 0.00017325377164519504,
+        "sessions_better": 10
+      }
+    }
+  },
+  "fold_sizes": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "max_mean_error": 3.1886993046015277e-13,
+  "population_contrast": {
+    "comparison": "stable_tilt minus population_tilt",
+    "metrics": {
+      "brier": {
+        "ci": [
+          -0.008983130820928336,
+          0.0005163845351027292
+        ],
+        "delta": -0.004076082850929345,
+        "sessions_better": 14
+      },
+      "cost_mae": {
+        "ci": [
+          0.012454303990304581,
+          0.028167314579728098
+        ],
+        "delta": 0.020401038985025845,
+        "sessions_better": 2
+      },
+      "cost_mse": {
+        "ci": [
+          -0.012445064221845128,
+          -0.0004023580727977861
+        ],
+        "delta": -0.0061003210819378624,
+        "sessions_better": 16
+      },
+      "logloss": {
+        "ci": [
+          -0.0173376757018858,
+          0.006605731504126564
+        ],
+        "delta": -0.0055713551969056585,
+        "sessions_better": 14
+      }
+    }
+  },
+  "scope": "Six outer session folds, five inner group folds for calibration. All fitted base and calibration outcomes exclude outer test. Inner validation predictions trained on remaining four folds. Reused exploratory data; fixed OOF score bootstrap; not external replication. Linked models additionally consume actor identities; no acquisition cost matching.",
+  "scores": {
+    "population": {
+      "brier": 0.711497393692678,
+      "cost_bias": 0.04568490242712281,
+      "cost_mae": 0.46229301521966953,
+      "cost_mse": 0.5167855028872558,
+      "logloss": 1.4056384871097387
+    },
+    "population_tilt": {
+      "brier": 0.7110013119188232,
+      "cost_bias": 0.0027323923208057224,
+      "cost_mae": 0.4378370095665843,
+      "cost_mse": 0.5147872790208237,
+      "logloss": 1.4045944405943267
+    },
+    "stable": {
+      "brier": 0.7068883772455149,
+      "cost_bias": 0.04270095744172183,
+      "cost_mae": 0.4597001559664595,
+      "cost_mse": 0.5087381746839869,
+      "logloss": 1.3988498316257763
+    },
+    "stable_cost_residual": {
+      "cost_bias": -0.007967035013563046,
+      "cost_mae": 0.4380827437234786,
+      "cost_mse": 0.5070864473638771
+    },
+    "stable_tilt": {
+      "brier": 0.7069252290678939,
+      "cost_bias": 0.03994899012078786,
+      "cost_mae": 0.45823804855161027,
+      "cost_mse": 0.5086869579388859,
+      "logloss": 1.3990230853974206
+    }
+  },
+  "sessions": 24,
+  "source_sha256": "e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953",
+  "targets": 5472,
+  "theta_mean": [
+    -0.04298770701102944,
+    -0.002848439010626813
+  ]
+}
