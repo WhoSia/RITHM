@@ -1,0 +1,10 @@
+test_empty_cells (test_forecast.Tests.test_empty_cells) ... ok
+test_hash (test_forecast.Tests.test_hash) ... ok
+test_occupancy (test_forecast.Tests.test_occupancy) ... ok
+test_same_mean (test_forecast.Tests.test_same_mean) ... ok
+test_score (test_forecast.Tests.test_score) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
