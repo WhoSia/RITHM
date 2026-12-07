@@ -1,0 +1,7 @@
+test_budget (test_linked_budget.Tests.test_budget) ... ok
+test_future_and_permutation (test_linked_budget.Tests.test_future_and_permutation) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.031s
+
+OK

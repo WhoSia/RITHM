@@ -1,0 +1,288 @@
+{
+  "scope": "Same update rounds and underlying six choices; pooled count likelihood versus persistent linked actor likelihood. Aggregate covariates always observed; not matched acquisition cost. Different latent model structures, not causal linkage identification. Reused source, fixed OOF score bootstrap.",
+  "sessions": 24,
+  "source_sha256": "e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953",
+  "stride_results": {
+    "1": {
+      "contrast": {
+        "comparison": "linked_stable minus pooled_mixture",
+        "metrics": {
+          "brier": {
+            "ci": [
+              -0.007048990728171037,
+              0.0008565976709134554
+            ],
+            "delta": -0.003190674099396875,
+            "sessions_better": 17
+          },
+          "cost_mae": {
+            "ci": [
+              -0.018514927209408432,
+              -0.007363534251573889
+            ],
+            "delta": -0.013129229218806123,
+            "sessions_better": 19
+          },
+          "cost_mse": {
+            "ci": [
+              -0.012590110403354607,
+              -7.11854565382983e-05
+            ],
+            "delta": -0.006446552191040851,
+            "sessions_better": 17
+          },
+          "logloss": {
+            "ci": [
+              -0.01964494332543103,
+              0.0026674309425463753
+            ],
+            "delta": -0.008849004309331129,
+            "sessions_better": 15
+          }
+        }
+      },
+      "effective_updates_per_block": 37,
+      "scores": {
+        "linked_stable": {
+          "brier": 0.7069303570363111,
+          "cost_bias": 0.042275367854552943,
+          "cost_mae": 0.4595946053243785,
+          "cost_mse": 0.5088077572286271,
+          "logloss": 1.3986995344551285
+        },
+        "pooled_mixture": {
+          "brier": 0.7101210311357081,
+          "cost_bias": 0.057734043810959014,
+          "cost_mae": 0.4727238345431846,
+          "cost_mse": 0.5152543094196679,
+          "logloss": 1.4075485387644597
+        },
+        "pooled_product": {
+          "brier": 0.7098029957116198,
+          "cost_bias": 0.05252063915585158,
+          "cost_mae": 0.46940761188218066,
+          "cost_mse": 0.5134834568912412,
+          "logloss": 1.4082628662940175
+        },
+        "population": {
+          "brier": 0.7116872426960096,
+          "cost_bias": 0.04546740564957664,
+          "cost_mae": 0.46246146936910204,
+          "cost_mse": 0.5174394355807135,
+          "logloss": 1.4057840476066377
+        }
+      }
+    },
+    "2": {
+      "contrast": {
+        "comparison": "linked_stable minus pooled_mixture",
+        "metrics": {
+          "brier": {
+            "ci": [
+              -0.007307890735662014,
+              0.0019519384363971555
+            ],
+            "delta": -0.002996578011315402,
+            "sessions_better": 15
+          },
+          "cost_mae": {
+            "ci": [
+              -0.019067665834266403,
+              -0.0063834403630058534
+            ],
+            "delta": -0.012966539775609904,
+            "sessions_better": 19
+          },
+          "cost_mse": {
+            "ci": [
+              -0.016822285738129966,
+              -0.0022116553671861806
+            ],
+            "delta": -0.009689292389561491,
+            "sessions_better": 17
+          },
+          "logloss": {
+            "ci": [
+              -0.021660960583174113,
+              0.0014832925480283091
+            ],
+            "delta": -0.010474743192266702,
+            "sessions_better": 17
+          }
+        }
+      },
+      "effective_updates_per_block": 19,
+      "scores": {
+        "linked_stable": {
+          "brier": 0.7095341105213664,
+          "cost_bias": 0.053993500479627254,
+          "cost_mae": 0.46586017971956045,
+          "cost_mse": 0.5137853708823018,
+          "logloss": 1.403606423218056
+        },
+        "pooled_mixture": {
+          "brier": 0.712530688532682,
+          "cost_bias": 0.06451497383282333,
+          "cost_mae": 0.47882671949517036,
+          "cost_mse": 0.5234746632718634,
+          "logloss": 1.4140811664103226
+        },
+        "pooled_product": {
+          "brier": 0.7119573762346875,
+          "cost_bias": 0.05718035064177566,
+          "cost_mae": 0.4737533487681163,
+          "cost_mse": 0.5200451584226525,
+          "logloss": 1.4149395584952857
+        },
+        "population": {
+          "brier": 0.7116872426960096,
+          "cost_bias": 0.04546740564957664,
+          "cost_mae": 0.46246146936910204,
+          "cost_mse": 0.5174394355807135,
+          "logloss": 1.4057840476066377
+        }
+      }
+    },
+    "4": {
+      "contrast": {
+        "comparison": "linked_stable minus pooled_mixture",
+        "metrics": {
+          "brier": {
+            "ci": [
+              -0.00813627400810218,
+              0.002340651586421498
+            ],
+            "delta": -0.003350010119607246,
+            "sessions_better": 18
+          },
+          "cost_mae": {
+            "ci": [
+              -0.021936180993631572,
+              -0.005834580166571262
+            ],
+            "delta": -0.014238557443079022,
+            "sessions_better": 19
+          },
+          "cost_mse": {
+            "ci": [
+              -0.019767132936383512,
+              -0.0043370214848867505
+            ],
+            "delta": -0.012107195888097508,
+            "sessions_better": 15
+          },
+          "logloss": {
+            "ci": [
+              -0.022820739424413775,
+              0.003661199905920599
+            ],
+            "delta": -0.010398939604739125,
+            "sessions_better": 18
+          }
+        }
+      },
+      "effective_updates_per_block": 10,
+      "scores": {
+        "linked_stable": {
+          "brier": 0.7124351113238673,
+          "cost_bias": 0.06921417860291977,
+          "cost_mae": 0.47391165389217255,
+          "cost_mse": 0.517626924072193,
+          "logloss": 1.4104982225001
+        },
+        "pooled_mixture": {
+          "brier": 0.7157851214434747,
+          "cost_bias": 0.07724896781319668,
+          "cost_mae": 0.48815021133525144,
+          "cost_mse": 0.5297341199602906,
+          "logloss": 1.4208971621048392
+        },
+        "pooled_product": {
+          "brier": 0.7148167214279897,
+          "cost_bias": 0.06719886881523283,
+          "cost_mae": 0.4810003909838791,
+          "cost_mse": 0.523807070927892,
+          "logloss": 1.4216948231715705
+        },
+        "population": {
+          "brier": 0.7116872426960096,
+          "cost_bias": 0.04546740564957664,
+          "cost_mae": 0.46246146936910204,
+          "cost_mse": 0.5174394355807135,
+          "logloss": 1.4057840476066377
+        }
+      }
+    },
+    "8": {
+      "contrast": {
+        "comparison": "linked_stable minus pooled_mixture",
+        "metrics": {
+          "brier": {
+            "ci": [
+              -0.0096473532014323,
+              0.001069621235356337
+            ],
+            "delta": -0.005084093338327679,
+            "sessions_better": 19
+          },
+          "cost_mae": {
+            "ci": [
+              -0.024195285799906898,
+              -0.006796695332489188
+            ],
+            "delta": -0.016021443604389875,
+            "sessions_better": 20
+          },
+          "cost_mse": {
+            "ci": [
+              -0.026253797344976366,
+              -0.008797508990898553
+            ],
+            "delta": -0.017701070306342555,
+            "sessions_better": 18
+          },
+          "logloss": {
+            "ci": [
+              -0.02564767049070592,
+              -0.002216127875205548
+            ],
+            "delta": -0.015130583825058183,
+            "sessions_better": 20
+          }
+        }
+      },
+      "effective_updates_per_block": 5,
+      "scores": {
+        "linked_stable": {
+          "brier": 0.712483798137118,
+          "cost_bias": 0.0772144716714606,
+          "cost_mae": 0.4789224490881491,
+          "cost_mse": 0.5215303364106281,
+          "logloss": 1.4091037403290578
+        },
+        "pooled_mixture": {
+          "brier": 0.7175678914754459,
+          "cost_bias": 0.08592786552729853,
+          "cost_mae": 0.49494389269253886,
+          "cost_mse": 0.5392314067169705,
+          "logloss": 1.4242343241541164
+        },
+        "pooled_product": {
+          "brier": 0.7162081837154602,
+          "cost_bias": 0.07273649968637486,
+          "cost_mae": 0.48518869270729637,
+          "cost_mse": 0.5303120473864819,
+          "logloss": 1.424822354695041
+        },
+        "population": {
+          "brier": 0.7116872426960096,
+          "cost_bias": 0.04546740564957664,
+          "cost_mae": 0.46246146936910204,
+          "cost_mse": 0.5174394355807135,
+          "logloss": 1.4057840476066377
+        }
+      }
+    }
+  },
+  "targets": 5472
+}
