@@ -1,0 +1,9 @@
+test_fit_recovery (test_moment_forecast.Tests.test_fit_recovery) ... ok
+test_invalid (test_moment_forecast.Tests.test_invalid) ... ok
+test_variance_monotonicity (test_moment_forecast.Tests.test_variance_monotonicity) ... ok
+test_zero_and_mean (test_moment_forecast.Tests.test_zero_and_mean) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.028s
+
+OK
