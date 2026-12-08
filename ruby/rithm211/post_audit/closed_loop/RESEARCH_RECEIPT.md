@@ -1,0 +1,15 @@
+# Free-running payoff feedback and initialization value — 2026-12-09
+
+Source ZIP SHA256 e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953 verified. Prior reproduction ZIP SHA256 ccf200cc6983cd536e93c886db3604c733ec3e7403c228afb7fc6948dfa0df5c verified. Six session-held-out folds, 24 sessions, 144 group-treatment blocks. Refit four actor models at alpha .2 (previous same-source selection, not independent tuning); compare observer count Markov. Prefix 2 or 10, then simulate 38 or 30 rounds. Exact reward algebra verified against every included row: Value minus n for A, minus 2(6-n) for B. Simulated values iid rounded uniform [6,16], an assumption not a verified randomization protocol. Common choice/reward/frailty uniforms across actor models; Markov separate draws. Actor-block frailty drawn once from prefix posterior or prior. No actual suffix used in rollout. Equal session weighting, equal blocks within session; CRPS and MSE for future mean cost, not one-step scores. Fixed OOF session bootstrap descriptive only. Two completed 128-replicate seeds (20261209 and 20261210), initial 512-replicate attempts timed out; original 128 run exactly matches extended primary prefix results.
+
+| Model | Prefix 2 MSE | Prefix 10 MSE | Prefix 2 common rounds 11-40 MSE |
+|---|---:|---:|---:|
+| Context | .037537 | .035259 | .038019 |
+| Stable | .038275 | .033673 | .039417 |
+| Payoff | .034899 | .033596 | .035243 |
+| Hybrid | .035853 | .029384 | .035559 |
+| Markov | .033967 | .033812 | .034454 |
+
+Seed 2 common-tail MSE prefix 2/10: Context .039760/.035474, Stable .039960/.033043, Payoff .034493/.033898, Hybrid .035357/.028962, Markov .034471/.034364. Hybrid prefix 10 minus Markov MSE -.004428, fixed-OOF interval [-.007894,-.001129], seed 2 -.005402 [-.009096,-.001723]. Prefix 10 posterior vs prior-only Hybrid MSE .029384/.035987, difference -.006603 [-.010582,-.003028], 19/24 sessions better; seed 2 .028962/.035644, difference -.006681 [-.010559,-.003054], 19/24. Same prefix, Q, streak, covariates and random numbers, only frailty posterior replaced. Does not isolate individual linkage from learned group composition. Prefix 10 actual equilibrium fraction .420833, joint consecutive equilibrium .197531. Hybrid signed biases -.039585/-.042470; Markov +.004915/+.004287. Thus cost forecast improves without equally good equilibrium persistence; Markov remains serious rival. No causal intervention, matched acquisition cost, new source, or paper promotion.
+
+Replay from this directory: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python closed_loop.py /path/to/authorized.zip 128 20261209 > replay.json; repeat seed 20261210. Six new tests and 11 inherited tests passed. Results hashes: primary ce682ed2ab545138b77b51a43116469e37eb56d8f2cb154c324c93b510248db4; seed2 fd80816a02850f9ecf6c97452b1a29efb539dd2001bfd3c60c3bbfa18cf2f531. Source-free bundle only. No remote CI claimed. Next: matched within-group posterior permutation, shared latent shocks/joint transitions, reward-distribution sensitivity, independent withdrawal data. RITHM-2.11 OPEN.
