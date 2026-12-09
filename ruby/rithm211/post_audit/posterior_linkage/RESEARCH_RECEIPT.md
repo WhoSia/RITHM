@@ -1,0 +1,14 @@
+# Posterior linkage versus group composition — 2026-12-09
+
+Follow-up to canonical closed-loop commit 7ea40ae73e4d21aae808b573cbe7d5cf93737935. This is a separate new experiment; no replacement of canonical closed-loop files. Source and prior payoff ZIP hashes verified. Authorized source SHA256 e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953. Six session-held-out folds, 24 sessions, 144 blocks, fixed alpha .2 selected previously on same source. Prefix 10 only, simulated rounds 11–40, 128 replicates per block/mode/seed, seeds 20261209 and 20261210. Own simulated rewards with assumed independent rounded uniform values 6–16; no actual future rewards/choices supplied. Same random choice/value/latent uniforms across modes. Hybrid posterior computed from prefix; linked vs uniformly permuted within informed × last-route strata vs unrestricted within group vs common prior. Retain Q, streak, last payoff, route, information and fitted parameters; preserve posterior multiset, not realized frailty draws. Singleton strata and identity permutations allowed. Equal session weighting; 4000 fixed OOF session bootstrap draws, descriptive only.
+
+| Mode | Cost MSE seed1 | Cost MSE seed2 |
+|---|---:|---:|
+| Linked | .029383997 | .028962312 |
+| Stratified | .029434513 | .029306903 |
+| Unrestricted | .029823975 | .030124587 |
+| Prior | .035986779 | .035643597 |
+
+Linked reproduces canonical prefix-10 Hybrid MSE to reported precision. Linked minus stratified: -.000050516 [-.000773973,.000664613], 10/24 better; -.000344590 [-.001029531,.000382562], 14/24. Linked minus prior -.006602782 [-.010396378,-.003061380], -.006681285 [-.010454334,-.003109422], 19/24 better both. Linked minus unrestricted -.000439979 [-.001174937,.000375301] and -.001162274 [-.001960628,-.000454793]; seed dependence warrants caution. Stratified moved fractions .596656 and .596158. Approximately 99.2% and 94.8% of linked vs prior improvement remains after stratified permutation. Linked joint equilibrium biases -.042470 and -.041917; stratified -.042692 and -.042793. No evidence of clearly incremental linkage value under this particular intervention and loss; not equivalence, not causal information value, not universal anonymity, not independent cohort. Same source and model selection; seed replicates Monte Carlo only. Actual future states used exclusively in score. Six new unit tests passed; six payoff inherited tests passed. JSON SHA256 af8138b60e1df55948758e5963eaed564ea1643cdc4406e6bcb9c1c262dadd34. No remote CI claim. Next: stronger exact-multiset realized frailty permutation, joint transition/shared shocks, alternative reward distributions, independent withdrawal. RITHM-2.11 OPEN.
+
+Replay: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python posterior_linkage.py /path/to/authorized.zip > replay.json; OPENBLAS_NUM_THREADS=1 python -m unittest -v.
