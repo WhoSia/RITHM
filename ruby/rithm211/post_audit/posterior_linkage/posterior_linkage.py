@@ -30,12 +30,12 @@ def draw_z(w,theta,inf,route,zu,noise,mode):
     cdf=np.cumsum(w[idx],axis=-1);j=np.minimum((zu[...,None]>cdf).sum(-1),len(pl.NODES)-1)
     return theta[-1]*pl.NODES[j],idx
 
-def rollout(r,u,inf,trt,theta,w,sw,values,zu,noise,mode):
+def rollout(r,u,inf,trt,theta,w,sw,values,zu,noise,mode,draw=draw_z):
     reps,h,_=sw.shape;k=len(r);q=np.full((6,2),6.);streak=np.zeros(6);last=np.full(6,-1);j=np.arange(6)
     for a,b in zip(r,u):
         streak=np.where(a==last,streak+1,1);last=a;q[j,a]+=.2*(b-q[j,a])
     q=np.broadcast_to(q,(reps,6,2)).copy();streak=np.broadcast_to(streak,(reps,6)).copy();a=np.broadcast_to(r[-1],(reps,6)).copy();b=np.broadcast_to(u[-1],(reps,6)).copy();ix=np.arange(reps)[:,None]
-    z,idx=draw_z(w,theta,inf,r[-1],zu,noise,mode);out=[];switch=[]
+    z,idx=draw(w,theta,inf,r[-1],zu,noise,mode);out=[];switch=[]
     for t in range(h):
         g=np.where(inf,(a.sum(-1,keepdims=True)-4)/2,0.);one=np.ones_like(b)
         x=np.stack([one,a,one*inf,one*(trt==2),one*(trt==3),one*(k+t)/40,(b-6)/5,(b-6)/5*a,np.log(streak),g,g*a,(q[ix,j,1-a]-q[ix,j,a])/5],axis=-1)
@@ -57,7 +57,7 @@ def panels(path):
         out.append((k,r,u,inf[0]))
     return out
 
-def run(path,reps=128,seeds=(20261209,20261210)):
+def run(path,reps=128,seeds=(20261209,20261210),modes=MODES,draw=draw_z):
     pp=panels(path);sess,x,dyn,y,_,_=pl.data(path);ss=np.unique(sess);x=np.concatenate([x,dyn[.2][...,None]],axis=-1);records={};movement={};flat=lambda a:a.reshape((-1,)+a.shape[2:])
     for f in range(6):
         held=ss[f::6];tr=~np.isin(sess,held);theta=pl.fit(flat(x[tr]),flat(y[tr]),True,True)[0]
@@ -66,14 +66,14 @@ def run(path,reps=128,seeds=(20261209,20261210)):
             k=10;w=posterior(r[:k],u[:k],inf,key[3],theta)
             for seed in seeds:
                 rng=np.random.default_rng(np.random.SeedSequence([seed,i,k]));sw=rng.random((reps,30,6));zu=rng.random((reps,6));v=np.round(rng.uniform(6,16,(reps,30,6)),1);noise=rng.random((reps,6))
-                for mode in MODES:
-                    n,s,idx=rollout(r[:k],u[:k],inf,key[3],theta,w,sw,v,zu,noise,mode);records.setdefault((seed,int(key[0]),mode),[]).append(score(n,s,r,k));movement.setdefault((seed,int(key[0]),mode),[]).append((idx!=np.arange(6)).mean())
+                for mode in modes:
+                    n,s,idx=rollout(r[:k],u[:k],inf,key[3],theta,w,sw,v,zu,noise,mode,draw=draw);records.setdefault((seed,int(key[0]),mode),[]).append(score(n,s,r,k));movement.setdefault((seed,int(key[0]),mode),[]).append((idx!=np.arange(6)).mean())
         print('fold',f+1,'done',file=sys.stderr,flush=True)
     output={}
     for seed in seeds:
-        a=np.array([[np.mean(records[seed,int(s),m],axis=0) for m in MODES] for s in ss]);rng=np.random.default_rng(seed+17);ix=rng.integers(len(ss),size=(4000,len(ss)));contrasts={}
-        for j,m in enumerate(MODES[1:],1):
+        a=np.array([[np.mean(records[seed,int(s),m],axis=0) for m in modes] for s in ss]);rng=np.random.default_rng(seed+17);ix=rng.integers(len(ss),size=(4000,len(ss)));contrasts={}
+        for j,m in enumerate(modes[1:],1):
             d=a[:,0]-a[:,j];ci=np.quantile(d[ix].mean(1),[.025,.975],axis=0);contrasts[m]={n:{'delta':float(d[:,i].mean()),'ci':ci[:,i].tolist(),'better_sessions':int((d[:,i]<0).sum())} for i,n in enumerate(NAMES[:1])}
-        output[str(seed)]={'scores':{m:dict(zip(NAMES,a[:,i].mean(0).tolist())) for i,m in enumerate(MODES)},'linked_minus':contrasts,'mean_moved_actor_fraction':{m:float(np.mean([np.mean(movement[seed,int(s),m]) for s in ss])) for m in MODES}}
+        output[str(seed)]={'scores':{m:dict(zip(NAMES,a[:,i].mean(0).tolist())) for i,m in enumerate(modes)},'linked_minus':contrasts,'mean_moved_actor_fraction':{m:float(np.mean([np.mean(movement[seed,int(s),m]) for s in ss])) for m in modes}}
     return {'source_sha256':pl.SHA,'sessions':len(ss),'blocks':len(pp),'reps':reps,'results':output,'scope':'Exploratory same-source held-out session folds, prefix 10, fixed alpha .2, iid rounded uniform travel values assumed, common random draws. Only frailty posterior rows shuffled per replicate, Q/streak/reward/route/information unchanged; strata informed x last route; preserves multiset of distributions, not exact realized frailty draws. Random permutation includes identity and singleton strata; unrestricted secondary. Equal session weights, fixed OOF session bootstrap descriptive; no causal measurement claim.'}
 if __name__=='__main__':print(json.dumps(run(sys.argv[1]),indent=2,sort_keys=True,allow_nan=False))

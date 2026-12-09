@@ -1,0 +1,15 @@
+# Marginal-preserving joint shocks and exact frailty permutation — 2026-12-09
+
+Follow-up to 014c00c. Authorized source SHA256 e6adce2da4d1c01455e912aa15144f192108394cbec0bd7f767e2732dcec9953; previous archive SHA matched. Six session-held-out folds, 24 sessions, 144 blocks, 5472 round transitions. Fixed hybrid alpha .2. Joint kernel compares independent and two symmetric binary shocks with amplitude .8 min(p,1-p), common switch direction or common destination direction. Enumerate 64 switch patterns; mixture weights estimated on outer training sessions using same training-fitted hybrid prequential marginals. Pooled versus prior n=4 state-specific weights. Marginal error 7.77e-16. Observer state, not necessarily participant information; factorized posterior, not full joint filtering. No closed-loop evaluation of shock kernel.
+
+| Model | Pattern log loss | Occupancy log loss | Cost MSE | Joint equilibrium bias |
+|---|---:|---:|---:|---:|
+| Independent | 2.937933 | 1.378420 | .506702 | -.017964 |
+| Pooled | 2.937565 | 1.378057 | .506420 | -.017004 |
+| State | 2.937652 | 1.378285 | .506856 | -.017366 |
+
+Pooled MSE difference -.00028234, fixed OOF session bootstrap interval [-.00113295,.00044948]; pattern and occupancy log loss intervals also cross zero. Mean state mixture weights outside n=4 [.958817,.030737,.010446], at n=4 [.913282,.053987,.032732]. These are model weights, not observed shock frequencies. Limited shock family and amplitude, same-source exploratory comparison; not evidence against all dependence. Runtime 11.79s; JSON SHA256 a3eb0f1521de4998188701f1b3d6c316e96eea8f774c3972580fe535b67a390b.
+
+Exact permutation: prefix 10 then simulated 30 rounds, same 128 reps/block/mode/seed and seeds 20261209/20261210 as prior. Draw linked frailties then permute realized values, preserving exact multiset per replicate. Same route/informed strata or unrestricted. All other states and choice/value uniforms fixed. MSE linked .029384/.028962; stratified exact .029362/.029491; unrestricted exact .029601/.030512; prior .035987/.035644. Linked minus stratified +.00002175 [-.00068267,.00072549], -.00052846 [-.00135090,.00027590]; retains 100.3%/92.1% of gain vs prior. Unrestricted difference seed-dependent. Moved index fraction ~.596; equal-valued frailties may not change on permutation. Joint equilibrium bias persists. Same-source, two Monte Carlo seeds not independent human cohorts, no equivalence or causal identification. Runtime 17.27s; JSON SHA256 cfd61f0974176ecd8f88139fb29e6d3e20fbcd59c65df2e858bdeb87f7bfd59c. Default posterior_linkage replay after dependency injection was byte-identical to previous JSON (17.70s). Six new + 17 inherited tests passed. No raw records exported; remote CI not claimed. Next: alternative dependence family or persistent state, reward sensitivity, independent withdrawal data. RITHM-2.11 OPEN.
+
+Replay from respective folders: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python joint_shock.py /path/to/authorized.zip; python exact_linkage.py /path/to/authorized.zip; python -m unittest -v.
