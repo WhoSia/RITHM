@@ -1,5 +1,7 @@
 # RITHM R66-T7 — Missing exact PDFs / noncanonical custody (2026-11-21)
 
+> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). Register new missing items there; this file is superseded as a live ledger.
+
 **Scope:** 23 exceptions within 54 targeted bibliographic version rows; 18 no exact PDF found, 2 earlier-version-only, 3 noncanonical custody. **Not** an exhaustive all-Research-OS file byte scan. Public links may be preprints, reference pages or publisher paywalls.
 
 | Status | Priority | Authors (year) | Publication title | Legal acquisition or metadata | Existing noncanonical file |
@@ -35,3 +37,35 @@
 - Acquire legal author/university and publisher open-access sources first.
 - Preserve raw file hash/edition/DOI and Research OS 00_INTAKE → 10_PAPERS custody.
 - Private experimental raw source and participant identities are never included in an intake export.
+
+## 2026-12-23 Drive-ledger sync status
+
+All 23 rows were re-checked against live Drive holdings and the Drive ledger. None of the 23 remains an open new missing item; the only open row is Guo (2026), already in the Drive ledger.
+
+| Row (author, year) | 2026-12-23 status | Evidence / note |
+|---|---|---|
+| Akerlof & Yellen (1985) | ACQUIRED | `10_PAPERS` `1c1elpo04YbUskg_9fwqZ2DLLYOeAxM-R` |
+| Mankiw (1985) | ACQUIRED | `10_PAPERS` `1026oL54hoOGsumjfsrl7Vg1yYVGFN6cj` |
+| Alvarez, Borovičková & Shimer (2024) | ACQUIRED | working-paper version `10_PAPERS` `116GlkgRGxC1lucfU2hER35KsAe5jQtfl` (2016 NBER w22188); exact 2024 journal PDF not separately held |
+| Arriagada, Prato & Munizaga (2025) | ACQUIRED | `10_PAPERS` `18_dp4wTC7zCTkUfUnDwNuzH3Ui4yF_YD` |
+| Gabaix (2014) | ACQUIRED | `10_PAPERS` `1x5mYXfjYOeh55ecQ7iYFiHKojabj1gMY` |
+| Guo (2026) | MOVED_TO_DRIVE_LEDGER | Drive ledger entry (renumbered draft) [008]; original number [008] unchanged |
+| Heckman & Singer (1984) | ACQUIRED | `10_PAPERS` `1VbkIGfL6RXsbI3flN-CE2Jn-Et50ZFOD` |
+| Hellwig & Veldkamp (2009) | ACQUIRED | 2008 author preprint `10_PAPERS` `1b96ATqSIxrHFgXX9l6zeQ9RXGWCPHG5H`; 2009 journal edition not separately held |
+| Koochakzadeh & Yazıcıoğlu (2022) | ACQUIRED | `10_PAPERS` `1sDpwn7VlxOjltT5gNIeY0MaliakkurS6` |
+| Krichene, Drighès & Bayen (2015) | ACQUIRED | `10_PAPERS` `1r0raEr_uONMDoRz2mssgSjZ79_3GaWpM` |
+| Lancaster (1979) | ACQUIRED | `10_PAPERS` `1NjANB2us2yJd87CD1QUNPjX1Vc2Fk4PE` |
+| Li, Wang & Nie (2024) | ACQUIRED | preprint `10_PAPERS` `1cADSpcr1GEvx1wcMHL21MR3AzPXdp4Sd`; exact published PDF not separately held (RNE-2027 treats this preprint as held) |
+| Mak, Gisches & Rapoport (2015) | ACQUIRED | `10_PAPERS` `1geEVpW766lowFXhuFpIatsZkswspktLZ` |
+| Meneguzzer & Olivieri (2013) | ACQUIRED | `10_PAPERS` `1kZ7ANvNp2MOmqd-1Q0Igfs3JPXDsnzX2` |
+| Ross, Gordon & Bagnell (2011) | ACQUIRED | `10_PAPERS` `1Znr6g_98hwGijHMKFZgmFLL13mQy11WJ` |
+| Yang et al. (2026) | ACQUIRED | `10_PAPERS` `1MofuqZdbLl_PbArBstOr2TmR0XJvB11c` |
+| Golosov & Lucas (2007) | ACQUIRED | `10_PAPERS` `1kDXarP7Rc1JzhF8JU13hK_lEckYhHQzD` |
+| March-Pons, Pastor-Satorras & Miguel (2026) | ACQUIRED | `10_PAPERS` `1aAwBTOIa5WiO9tFxqvhKQDPtqRszXUvN` |
+| Zeng et al. (2026) | ACQUIRED | 2024 preprints `10_PAPERS` `12-Q6ZXxU3JeUQfeX4fCAj2flQCTPU1lX`, `1d3sACYpREUKWIiPRZbgY60Y7UfNDTGwg`; journal VOR not separately held |
+| Fudenberg & Levine (2022) | ACQUIRED | 2019 working paper `10_PAPERS` `1QKdUGPGCMh6U4zTKGzEBAtdSESJDRSJu`; AEJ journal VOR not separately held |
+| Arnott, de Palma & Lindsey (1991) | ACQUIRED | `30_OCR_WORKSHOP/IMAGE_SCANS` `1WzkKpAoW-D08rvppmZoTiNnndzgY7l3r` (image scan) |
+| Sandholm (2010) | ACQUIRED | `11_BOOKS` `1ahyWT5wdJnYYE3qH8YmBqQg9IoKZC1cO` |
+| Fudenberg & Levine (1998) | ACQUIRED | `11_BOOKS` `1zDoROy7linMb5ifijJhJYDm5mH59QohM` (prepublication draft) |
+
+The earlier T4 addendum (Alvarez et al. 2024) and T5 additions (Arriagada et al. 2025, Guo 2026, Li et al. 2024) are absorbed by this recheck.
