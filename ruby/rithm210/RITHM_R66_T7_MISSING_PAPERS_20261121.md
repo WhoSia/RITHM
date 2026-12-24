@@ -1,6 +1,6 @@
 # RITHM R66-T7 — Missing exact PDFs / noncanonical custody (2026-11-21)
 
-> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). Register new missing items there; this file is superseded as a live ledger.
+> **Canonical ledger (synced 2026-12-24):** the single Research OS missing-literature ledger is the Google Doc [Google Doc `00_MISSING_LITERATURE`](https://docs.google.com/document/d/163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY/edit). Register new missing items there; this file is superseded as a live ledger.
 
 **Scope:** 23 exceptions within 54 targeted bibliographic version rows; 18 no exact PDF found, 2 earlier-version-only, 3 noncanonical custody. **Not** an exhaustive all-Research-OS file byte scan. Public links may be preprints, reference pages or publisher paywalls.
 
