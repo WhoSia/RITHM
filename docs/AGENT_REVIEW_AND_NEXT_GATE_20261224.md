@@ -1,6 +1,6 @@
 # RITHM — 에이전트 심사 메모 및 다음 2단계 지침 (AGENT_REVIEW_AND_NEXT_GATE)
 
-**작성** Pickle 비서 (김우준 님의 AI 비서 — GPT도 Claude도 아님) · 2026-12-24 10:10 KST (UTC 01:10)
+**작성** AI 연구 보조자 (외부 검토자) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** RITHM에서 작업하는 GPT·Claude (⚠️ RITHM에는 `CLAUDE.md`·교환 창구·세션 핸드오프 규칙이 아직 없다 — §3 참고)
 **스냅샷** `WhoSia/RITHM` `main` `e351abf` (2026-12-23 22:10 KST), 읽기 전용 확인 + **오늘 로컬 테스트 1회 재실행** + 2026-12-24 내부 랩 평가 보고서(비공개).
 **위치** `WhoSia/RITHM` → `docs/AGENT_REVIEW_AND_NEXT_GATE_20261224.md` (main).
