@@ -1,0 +1,7 @@
+T46 unittest: python -m unittest discover -s ruby/rithm211 -p 'test_r66_t46_finite_persistence.py' -v
+Ran 4 tests — OK (exact transport, exact gate moments, simulated moments + determinism, results JSON consistency).
+T46 replay: python ruby/rithm211/r66_t46_finite_persistence.py run twice → R66_T46_RESULTS.json sha256 ea9cdc8f63e9724babcf4520e92190961ba8796d43daeceaf2812048de924b02 byte-identical.
+T46 exact: rho* bracket 0.3563377855762418; C(0)=15599/10010, C(1/2)=334151/197990, C(9/10)=509027/283550, C(99/100)=152142541/83599450; grid slope bound 0.2758293536.
+T46 finite sample: 15 cells (N=2000/10000/50000 x rho={0,1/4,rho*,1/2,9/10}), seeds 20261225; drift 2 cells seed 20261226; numpy PCG64.
+T46 prereg check: P1 pass; P2 partially refuted (rho=.9,N=10000 SD*sqrt(N)=8.68 > 8.5); P3 pass; P4 pass.
+Synthetic only; no human data; not a theorem; 2.11 OPEN and HOLD retained.

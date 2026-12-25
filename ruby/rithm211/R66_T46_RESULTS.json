@@ -1,0 +1,561 @@
+{
+  "title": "RITHM-2.11 R66-T46 finite-sample persistence identification",
+  "seed_finite_sample": 20261225,
+  "seed_drift": 20261226,
+  "periods": 40,
+  "design": [
+    {
+      "N": 2000,
+      "replicates": 1500
+    },
+    {
+      "N": 10000,
+      "replicates": 800
+    },
+    {
+      "N": 50000,
+      "replicates": 300
+    }
+  ],
+  "exact": {
+    "baseline_exact": "33/20",
+    "full_release_cost": {
+      "0": {
+        "exact": "15599/10010",
+        "decimal": 1.5583416583416583
+      },
+      "1/4": {
+        "exact": "6718087/4140910",
+        "decimal": 1.6223697206652643
+      },
+      "1/2": {
+        "exact": "334151/197990",
+        "decimal": 1.6877165513409769
+      },
+      "9/10": {
+        "exact": "509027/283550",
+        "decimal": 1.7951930876388644
+      },
+      "99/100": {
+        "exact": "152142541/83599450",
+        "decimal": 1.819898827085585
+      }
+    },
+    "rho_star_bracket": {
+      "lo_exact": "205414747947416345/576460752303423488",
+      "hi_exact": "821658991789665381/2305843009213693952",
+      "lo_decimal": 0.3563377855762418,
+      "hi_decimal": 0.3563377855762418,
+      "rho_star_decimal": 0.3563377855762418
+    },
+    "grid_slope_bound": {
+      "grid": 1000,
+      "max_secant_exact": "51877078023132000/188076712463532227",
+      "decimal": 0.27582935358459587
+    }
+  },
+  "finite_sample": [
+    {
+      "N_group_periods": 2000,
+      "groups": 50,
+      "true_rho": 0.0,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": -0.012826592250303352,
+        "sd": 0.1547252795651047,
+        "q05": -0.27151434941980745,
+        "q50": -0.015820808371967962,
+        "q95": 0.24390069641893203,
+        "nan_fraction": 0.0,
+        "n": 1500
+      },
+      "rho_hat_plug": {
+        "mean": -0.010730204552621404,
+        "sd": 0.25848007457304406,
+        "q05": -0.31532960846021973,
+        "q50": -0.01684418961736052,
+        "q95": 0.27295390133024044,
+        "nan_fraction": 0.0026666666666666666,
+        "n": 1500
+      },
+      "p_release_known": 0.9933333333333333,
+      "p_release_plug": 0.9713333333333334,
+      "expected_regret_known": 0.000611055611055611,
+      "always_stay_regret": 0.09165834165834164,
+      "always_release_regret": 0.0,
+      "cost_full": 1.5583416583416583
+    },
+    {
+      "N_group_periods": 2000,
+      "groups": 50,
+      "true_rho": 0.25,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.2505847266053728,
+        "sd": 0.15736321082584634,
+        "q05": -0.012507629936500005,
+        "q50": 0.251027123886569,
+        "q95": 0.5073934670529511,
+        "nan_fraction": 0.0,
+        "n": 1500
+      },
+      "rho_hat_plug": {
+        "mean": 0.29455866816403703,
+        "sd": 0.2839695742559109,
+        "q05": -0.012334971115565111,
+        "q50": 0.25503623984373125,
+        "q95": 0.6758948430669417,
+        "nan_fraction": 0.0006666666666666666,
+        "n": 1500
+      },
+      "p_release_known": 0.754,
+      "p_release_plug": 0.7086666666666667,
+      "expected_regret_known": 0.006797048716344961,
+      "always_stay_regret": 0.027630279334735608,
+      "always_release_regret": 0.0,
+      "cost_full": 1.6223697206652643
+    },
+    {
+      "N_group_periods": 2000,
+      "groups": 50,
+      "true_rho": 0.3563377855762418,
+      "is_threshold_cell": true,
+      "rho_hat_known": {
+        "mean": 0.3463712644721374,
+        "sd": 0.1589079038041893,
+        "q05": 0.088908707143624,
+        "q50": 0.3438757899368987,
+        "q95": 0.6083310257219289,
+        "nan_fraction": 0.0,
+        "n": 1500
+      },
+      "rho_hat_plug": {
+        "mean": 0.40371707399182055,
+        "sd": 0.35589762662598606,
+        "q05": 0.0832400033510758,
+        "q50": 0.3515082273548511,
+        "q95": 0.8141187306811278,
+        "nan_fraction": 0.0013333333333333333,
+        "n": 1500
+      },
+      "p_release_known": 0.532,
+      "p_release_plug": 0.5093333333333333,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.0,
+      "cost_full": 1.65
+    },
+    {
+      "N_group_periods": 2000,
+      "groups": 50,
+      "true_rho": 0.5,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.4980159397647661,
+        "sd": 0.15504250532955577,
+        "q05": 0.24554536332852536,
+        "q50": 0.4971176119077639,
+        "q95": 0.7505826872232165,
+        "nan_fraction": 0.0,
+        "n": 1500
+      },
+      "rho_hat_plug": {
+        "mean": 0.588192540829406,
+        "sd": 0.4077970528279321,
+        "q05": 0.227852579136682,
+        "q50": 0.5067677764719327,
+        "q95": 1.1178454295789892,
+        "nan_fraction": 0.0013333333333333333,
+        "n": 1500
+      },
+      "p_release_known": 0.18133333333333335,
+      "p_release_plug": 0.216,
+      "expected_regret_known": 0.006839267976497154,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.037716551340976956,
+      "cost_full": 1.6877165513409769
+    },
+    {
+      "N_group_periods": 2000,
+      "groups": 50,
+      "true_rho": 0.9,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.8871767949807089,
+        "sd": 0.1887701623632044,
+        "q05": 0.571073160592582,
+        "q50": 0.8860644818148318,
+        "q95": 1.1936796235157725,
+        "nan_fraction": 0.0,
+        "n": 1500
+      },
+      "rho_hat_plug": {
+        "mean": 1.139317793440557,
+        "sd": 1.7997465544508937,
+        "q05": 0.5162285940223433,
+        "q50": 0.896608825238543,
+        "q95": 2.0325873349604153,
+        "nan_fraction": 0.0013333333333333333,
+        "n": 1500
+      },
+      "p_release_known": 0.0013333333333333333,
+      "p_release_plug": 0.0033333333333333335,
+      "expected_regret_known": 0.000193590783518486,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.14519308763886452,
+      "cost_full": 1.7951930876388644
+    },
+    {
+      "N_group_periods": 10000,
+      "groups": 250,
+      "true_rho": 0.0,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.002146331865103311,
+        "sd": 0.06577875582691285,
+        "q05": -0.11014605715106769,
+        "q50": 0.003587511319088625,
+        "q95": 0.10939985719027104,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "rho_hat_plug": {
+        "mean": 0.002599855463608822,
+        "sd": 0.0674536175223383,
+        "q05": -0.10790456059888862,
+        "q50": 0.003385868579781481,
+        "q95": 0.11241796971460388,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "p_release_known": 1.0,
+      "p_release_plug": 1.0,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.09165834165834164,
+      "always_release_regret": 0.0,
+      "cost_full": 1.5583416583416583
+    },
+    {
+      "N_group_periods": 10000,
+      "groups": 250,
+      "true_rho": 0.25,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.2483422119699896,
+        "sd": 0.0717795039460911,
+        "q05": 0.1299767735185523,
+        "q50": 0.2465641122511647,
+        "q95": 0.36755914298297165,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "rho_hat_plug": {
+        "mean": 0.2537814780248475,
+        "sd": 0.08370714291191843,
+        "q05": 0.13130090541207576,
+        "q50": 0.24624733525570397,
+        "q95": 0.3953704545192553,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "p_release_known": 0.92125,
+      "p_release_plug": 0.89625,
+      "expected_regret_known": 0.0021758844976104293,
+      "always_stay_regret": 0.027630279334735608,
+      "always_release_regret": 0.0,
+      "cost_full": 1.6223697206652643
+    },
+    {
+      "N_group_periods": 10000,
+      "groups": 250,
+      "true_rho": 0.3563377855762418,
+      "is_threshold_cell": true,
+      "rho_hat_known": {
+        "mean": 0.35550527892318046,
+        "sd": 0.06730201545764004,
+        "q05": 0.24511867771184606,
+        "q50": 0.3571953587366187,
+        "q95": 0.46266543673532157,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "rho_hat_plug": {
+        "mean": 0.36598776851669085,
+        "sd": 0.09285239743474151,
+        "q05": 0.2305544877838117,
+        "q50": 0.3555636527177004,
+        "q95": 0.5230957297117367,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "p_release_known": 0.49375,
+      "p_release_plug": 0.50375,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.0,
+      "cost_full": 1.65
+    },
+    {
+      "N_group_periods": 10000,
+      "groups": 250,
+      "true_rho": 0.5,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.49654159953385885,
+        "sd": 0.06972553834875002,
+        "q05": 0.3846939580287497,
+        "q50": 0.4938361845574287,
+        "q95": 0.6177642040513277,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "rho_hat_plug": {
+        "mean": 0.5125085404213627,
+        "sd": 0.10754659277417462,
+        "q05": 0.36401883489249126,
+        "q50": 0.5026968863609846,
+        "q95": 0.719730033100095,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "p_release_known": 0.01625,
+      "p_release_plug": 0.04375,
+      "expected_regret_known": 0.0006128939592908756,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.037716551340976956,
+      "cost_full": 1.6877165513409769
+    },
+    {
+      "N_group_periods": 10000,
+      "groups": 250,
+      "true_rho": 0.9,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.8965442457286835,
+        "sd": 0.08680151357622484,
+        "q05": 0.7641477024709171,
+        "q50": 0.9002806796955157,
+        "q95": 1.043463003605207,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "rho_hat_plug": {
+        "mean": 0.9153902206437721,
+        "sd": 0.15447783585303995,
+        "q05": 0.6951094679175718,
+        "q50": 0.8988099208945897,
+        "q95": 1.1783497022172984,
+        "nan_fraction": 0.0,
+        "n": 800
+      },
+      "p_release_known": 0.0,
+      "p_release_plug": 0.0,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.14519308763886452,
+      "cost_full": 1.7951930876388644
+    },
+    {
+      "N_group_periods": 50000,
+      "groups": 1250,
+      "true_rho": 0.0,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.000847314730766092,
+        "sd": 0.030149473620256762,
+        "q05": -0.04743357654598148,
+        "q50": 0.001407958862483863,
+        "q95": 0.048812023257703306,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "rho_hat_plug": {
+        "mean": 0.0009113971620691187,
+        "sd": 0.030320118158220187,
+        "q05": -0.04672113472252563,
+        "q50": 0.0015180698086856544,
+        "q95": 0.05087238043740433,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "p_release_known": 1.0,
+      "p_release_plug": 1.0,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.09165834165834164,
+      "always_release_regret": 0.0,
+      "cost_full": 1.5583416583416583
+    },
+    {
+      "N_group_periods": 50000,
+      "groups": 1250,
+      "true_rho": 0.25,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.24903444211216808,
+        "sd": 0.03175695344877648,
+        "q05": 0.2003569753621607,
+        "q50": 0.24773579856475783,
+        "q95": 0.3014230475504134,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "rho_hat_plug": {
+        "mean": 0.24959391230415282,
+        "sd": 0.03484480986020015,
+        "q05": 0.19333456213864977,
+        "q50": 0.2475842503692246,
+        "q95": 0.30506131963761335,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "p_release_known": 1.0,
+      "p_release_plug": 0.9933333333333333,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.027630279334735608,
+      "always_release_regret": 0.0,
+      "cost_full": 1.6223697206652643
+    },
+    {
+      "N_group_periods": 50000,
+      "groups": 1250,
+      "true_rho": 0.3563377855762418,
+      "is_threshold_cell": true,
+      "rho_hat_known": {
+        "mean": 0.35405624212010356,
+        "sd": 0.030072617440046398,
+        "q05": 0.30782198631719365,
+        "q50": 0.3512879715770262,
+        "q95": 0.40160075474652057,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "rho_hat_plug": {
+        "mean": 0.3574279832840522,
+        "sd": 0.03769784612260314,
+        "q05": 0.3024030729795045,
+        "q50": 0.35418995585482127,
+        "q95": 0.4201358382292904,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "p_release_known": 0.5533333333333333,
+      "p_release_plug": 0.51,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.0,
+      "cost_full": 1.65
+    },
+    {
+      "N_group_periods": 50000,
+      "groups": 1250,
+      "true_rho": 0.5,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.49930460896241075,
+        "sd": 0.031011843477246996,
+        "q05": 0.4496056896195294,
+        "q50": 0.49830700323517896,
+        "q95": 0.5518926251625086,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "rho_hat_plug": {
+        "mean": 0.5038081411404013,
+        "sd": 0.043051203876192684,
+        "q05": 0.43479114967932575,
+        "q50": 0.501350493691364,
+        "q95": 0.5718370938748553,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "p_release_known": 0.0,
+      "p_release_plug": 0.0,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.037716551340976956,
+      "cost_full": 1.6877165513409769
+    },
+    {
+      "N_group_periods": 50000,
+      "groups": 1250,
+      "true_rho": 0.9,
+      "is_threshold_cell": false,
+      "rho_hat_known": {
+        "mean": 0.9047477031640646,
+        "sd": 0.03563228225028774,
+        "q05": 0.8450441363776714,
+        "q50": 0.9051315319192637,
+        "q95": 0.9627435010298236,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "rho_hat_plug": {
+        "mean": 0.9087822833495327,
+        "sd": 0.06762358975446639,
+        "q05": 0.8126431855753863,
+        "q50": 0.9026768974141748,
+        "q95": 1.020376970696424,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "p_release_known": 0.0,
+      "p_release_plug": 0.0,
+      "expected_regret_known": 0.0,
+      "always_stay_regret": 0.0,
+      "always_release_regret": 0.14519308763886452,
+      "cost_full": 1.7951930876388644
+    }
+  ],
+  "drift": [
+    {
+      "lambda_final_regime": 0.2,
+      "regime_rho": [
+        0.0,
+        0.9
+      ],
+      "cut_period": 32,
+      "pooled_rho_hat": {
+        "mean": 0.18093662905893942,
+        "sd": 0.018038109711545187,
+        "q05": 0.15280429085105038,
+        "q50": 0.17991151437502825,
+        "q95": 0.21205305084785683,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "weighted_target": 0.18000000000000002,
+      "p_release": 1.0,
+      "current_cost_full": 1.7951930876388644,
+      "pooled_target_cost_full": 1.6043117630449166,
+      "decision_reversal": true,
+      "current_regime_loss_if_release": 0.14519308763886452,
+      "slope_bound_on_transport_error": 0.19859713458090902,
+      "actual_transport_error": 0.1908813245939478
+    },
+    {
+      "lambda_final_regime": 0.5,
+      "regime_rho": [
+        0.0,
+        0.9
+      ],
+      "cut_period": 20,
+      "pooled_rho_hat": {
+        "mean": 0.4488636765575126,
+        "sd": 0.01843535341786144,
+        "q05": 0.4185680140043588,
+        "q50": 0.4483993289118152,
+        "q95": 0.4786121727009493,
+        "nan_fraction": 0.0,
+        "n": 300
+      },
+      "weighted_target": 0.45,
+      "p_release": 0.0,
+      "current_cost_full": 1.7951930876388644,
+      "pooled_target_cost_full": 1.6745384272335364,
+      "decision_reversal": false,
+      "current_regime_loss_if_release": 0.14519308763886452,
+      "slope_bound_on_transport_error": 0.12412320911306815,
+      "actual_transport_error": 0.12065466040532802
+    }
+  ]
+}
