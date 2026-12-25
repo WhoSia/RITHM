@@ -72,11 +72,13 @@ precommit a test and seek independent interacting-human replication.
 
 ## Reproduce
 
+The RITHM-2.0 root scripts `rithm20.py` and `rithm20_information.py` are archived in Git history (last root copy `e982cc5b6d33`) and are not runnable from the current checkout: `tests/test_repository_layout.py` forbids root copies, and the retired `rithm.legacy.rithm20` dependency is intentionally absent. The synthetic CI runs:
+
 ```shell
-python rithm20.py path/to/study1.csv --strict-source
-python rithm20_information.py path/to/study1.csv --strict-source
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
+
+The archived 2.0 descriptive runs require explicit restoration from Git history; see [Route-group CI repair receipt](ROUTE_GROUP_CI_REPAIR_20261225.md).
 
 CI runs fully synthetic fixtures only; human source files are deliberately
 not present in the repository. Python is the primary parser/controller,

@@ -14,7 +14,7 @@ Python 3.12. Run from the repository root:
 ```bash
 python -m pip install numpy pandas
 PYTHONPATH=src python -m unittest discover -s tests -v
-PYTHONPATH=src python -m rithm.legacy.rithm20 tests/fixtures/study1-mini.csv
+# rithm.legacy.rithm20 is retired/archived (not present); its tests skip by design (see ROUTE_GROUP_CI_REPAIR_20261225.md)
 PYTHONPATH=src python -m rithm.legacy.rithm24_identification
 python tools/traffic_sources/p15_phase_operator.py
 python tools/traffic_sources/p15_source_manifest_gate.py --shards-dir /path/to/shards --h1-manifest /path/to/H1/manifest.json --h2-manifest /path/to/H2/manifest.json
