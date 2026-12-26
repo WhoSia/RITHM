@@ -1,0 +1,8 @@
+T47 unittest: python -m unittest discover -s ruby/rithm211 -p 'test_r66_t47_positive_dose_sensor.py' -v
+Ran 7 tests — OK (rho=0 world-H recovery; persistence leaves the T43 fiber; derivative vs finite difference; a_star monotone and lookup inversion; simulated precision vs exact delta method; simulation determinism; results JSON consistency).
+T47 replay: python ruby/rithm211/r66_t47_positive_dose_sensor.py run twice -> R66_T47_RESULTS.json sha256 51f64300919ef94a1e2425c0e47180170cba96a227468cf9cd5032c63bd15e7b byte-identical.
+T47 exact: rho=0 conditional joint moments invert to (u_app, v_app)=(4,28) for every dose d in {1/4,1/2,1}; every rho>0 cell (200-step grid) is infeasible with excess v_app - h(u_app) > 0 (min 0.0085/0.0159/0.0254 at d=1/4,1/2,1).
+T47 exact precision SD(rho_hat)*sqrt(M): conditional joint sensor d=1 5.15/5.09/4.98/4.90/5.14 (rho=0,1/4,1/2,3/4,9/10); d=1/2 13.16/11.13/9.33/7.79/7.24; d=1/4 40.63/30.44/21.76/14.64/11.34. Unconditional switch-count sensor d=1 7.24/7.35/7.72/8.80/11.37.
+T47 finite sample: 24 cells (M=2000/10000 x d={1/4,1/2,1} x rho={0,1/4,1/2,9/10}), seed 20261228, numpy PCG64, T=40 periods.
+T47 prereg check: P1 pass; P2 pass; P3 pass; P4 pass; P5 pass; P6 pass; P7 partially refuted (c_k(1) < c_cond(1/2) reverses at rho=3/4 and 9/10).
+Synthetic only; no human data; not a theorem; 2.11 OPEN and HOLD retained.
