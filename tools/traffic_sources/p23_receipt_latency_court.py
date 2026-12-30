@@ -7,6 +7,10 @@ import argparse, hashlib, json
 from dataclasses import dataclass
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
+try:
+    import rithm_kernels
+except ImportError:
+    rithm_kernels=None
 FIVE=timedelta(minutes=5);TEN=timedelta(minutes=10)
 def utc(t):
     if not isinstance(t,datetime) or t.tzinfo is None or t.utcoffset() is None:
@@ -44,6 +48,11 @@ def publication_interval(observation,probes):
     if hi is not None and hi<=lo:raise ValueError("contradictory origin polls")
     return lo,hi
 def asof(source,receipts,t):
+    if rithm_kernels is not None:
+        result=rithm_kernels.asof_kernel(source,receipts,t)
+        if result is not None:return result
+    return _asof_python(source,receipts,t)
+def _asof_python(source,receipts,t):
     decision=utc(t)
     byid={(s.oid,s.version):s for s in source}
     if len(byid)!=len(source):raise ValueError("duplicate source version")
