@@ -1,0 +1,11 @@
+test_closed_form_recovers_both_worlds (test_r66_t49_combined_fiber.TestT49CombinedFiber.test_closed_form_recovers_both_worlds) ... ok
+test_float_cost_matches_exact_chain (test_r66_t49_combined_fiber.TestT49CombinedFiber.test_float_cost_matches_exact_chain) ... ok
+test_float_inversion_and_reset_sensor (test_r66_t49_combined_fiber.TestT49CombinedFiber.test_float_inversion_and_reset_sensor) ... ok
+test_h_and_k_share_baseline_moments_but_not_u (test_r66_t49_combined_fiber.TestT49CombinedFiber.test_h_and_k_share_baseline_moments_but_not_u) ... ok
+test_opposite_decisions_at_rho_zero (test_r66_t49_combined_fiber.TestT49CombinedFiber.test_opposite_decisions_at_rho_zero) ... ok
+test_saved_results_shape (test_r66_t49_combined_fiber.TestT49CombinedFiber.test_saved_results_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.103s
+
+OK
