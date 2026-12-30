@@ -22,6 +22,7 @@ Drift is the main failure mode. When a step turns a question about choice, inert
 - Lazy-senior reuse first: prefer existing repo code, the standard library and an already-installed dependency before writing a new helper, wrapper or abstraction. Delete unused helpers instead of keeping them "for later". No speculative frameworks or config layers.
 - Keep it safe: boundary validation, error handling, security boundaries and small tests stay mandatory; "lazy" never means skipping checks.
 - Native speed only where measured: rewrite a path in Rust (or another native language) only when profiling shows it is the hot path, and record the measured before/after numbers in the receipt. No full rewrite by language taste.
+- Native kernel: `rust/rithm-kernels/` (std-only cdylib) accelerates the P23 receipt court `asof` through `tools/traffic_sources/rithm_kernels.py`; `RITHM_KERNELS=0` keeps the original Python path; build with `cargo build --release --offline`; numbers come from `tools/traffic_sources/bench_rithm_kernels.py`.
 
 ## Scope and upkeep (owner, 2026-12-25)
 
