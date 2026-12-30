@@ -1,0 +1,12 @@
+[package]
+name = "rithm-kernels"
+version = "0.1.0"
+edition = "2021"
+description = "Std-only cdylib kernel for the RITHM P23 receipt-admissibility court"
+license = "MIT"
+
+[lib]
+name = "rithm_kernels"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
