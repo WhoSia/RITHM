@@ -2,8 +2,25 @@
 # Independent self-generated SSM simulations. Appendix B Table 12.
 # Rule-level replication; original RNG stream / original source unavailable.
 require 'json'
+require_relative 'ssm_kernels'
 module Rithm210GenerativeSSM
+  METRIC_KEYS=[:cost_early,:cost_late,:a_early,:a_late,:cost_all,:a_all].freeze
+  MODEL_KEYS=%w[ssm5_1 ssm5_2 ssm5_3 ssm1_9_1 ssm1_9_2 ssm1_9_3].freeze
   module_function
+  def kernel_run(replicates,seed)
+    cells=RithmKernelsRb.ssm_run_stats(replicates:replicates,seed:seed)
+    return nil unless cells
+    data=MODEL_KEYS.each_with_index.to_h do |key,i|
+      stats=METRIC_KEYS.each_with_index.to_h do |metric,m|
+        mean,sd=cells[i][m]
+        [metric,{mean:mean,sd:sd}]
+      end
+      [key,stats]
+    end
+    {seed:seed,replicates:replicates,
+      interpretation:'independent free-running SSM40, not the authors original random stream',
+      results:data}
+  end
   def choose(hist,informed:,q:,rng:)
     return rng.rand(2) if hist[:a].empty? && hist[:b].empty?
     if informed
@@ -78,6 +95,8 @@ module Rithm210GenerativeSSM
   end
   def run(replicates:10_000,seed:20261104)
     raise ArgumentError,'replicates positive' unless replicates.positive?
+    fast=kernel_run(replicates,seed)
+    return fast if fast
     rng=Random.new(seed)
     data={}
     %i[ssm5 ssm1_9].each do |model|
