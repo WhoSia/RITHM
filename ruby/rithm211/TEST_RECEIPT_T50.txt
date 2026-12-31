@@ -1,0 +1,16 @@
+TestR66T50Projection#test_exact_moments_and_closed_form_recover_both_worlds = 0.00 s = .
+TestR66T50Projection#test_exact_full_release_costs_match_t49_frozen_objects = 0.00 s = .
+TestR66T50Projection#test_boundary_projection_recovers_h_from_common_moments = 0.00 s = .
+TestR66T50Projection#test_t49_inversion_and_release_rule = 0.00 s = .
+TestR66T50Projection#test_full_cost_matches_exact_rational_at_t50_cells = 0.00 s = .
+TestR66T50Projection#test_ruby_simulator_matches_kernel_bit_for_bit = 0.00 s = .
+TestR66T50Projection#test_kernel_rejects_invalid_arguments_and_disabled_mode = 0.00 s = .
+TestR66T50Projection#test_saved_results_shape = 0.00 s = .
+
+----------------------------------------------------------------------
+Ruby: 8 runs, 46 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 = 15 passed, 0 failed
+cargo clippy --all-targets -- -D warnings: clean
+R66_T50_RESULTS.json sha256 7f96aa2357fe479f524694a4d04883892b7c2c5aec21eb6c90555ddf997b90ae
+(kernel run 4.2 s and RITHM_KERNELS=0 pure-Ruby run 43 s byte-identical)
+bench: t50_cell_M2000_reps100 387.27 ms -> 20.16 ms (19.21x, exact parity)
