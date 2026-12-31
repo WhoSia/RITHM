@@ -45,3 +45,50 @@ T55 family: no monotone relocation of x passes K3 at 1/4 and the E5 bound at 1/2
 
 ## C. Joint (rho_hat, t5) noise, measured directly (COMPUTATIONAL)
 
+H M = 10000 n = 2000, gate-open rows with finite x and t5 (d_g = 300 in every H cell;
+t3 rows are the gate-open interior rows, 140-155):
+
+| rho | sd_x | sd_t5 | corr_xt | gap_sd | var_ratio | corr_tu | corr_xm2 | corr_x3 | corr_t3m2 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | .0695 | .0577 | +.060 | .0876 | .941 | +.977 | +.069 | -.051 | +.327 |
+| 1/8 | .0751 | .0577 | +.077 | .0912 | .926 | +.975 | -.067 | -.031 | +.311 |
+| 1/4 | .0776 | .0581 | +.061 | .0941 | .941 | +.975 | -.228 | -.114 | +.310 |
+| 3/8 | .0844 | .0583 | +.047 | .1003 | .956 | +.972 | -.354 | -.231 | +.241 |
+| 1/2 | .0978 | .0587 | +.046 | .1117 | .959 | +.969 | -.410 | -.228 | +.180 |
+| 3/4 | .1357 | .0598 | +.100 | .1427 | .926 | +.958 | -.449 | -.238 | -.036 |
+| 9/10 | .1538 | .0618 | +.093 | .1604 | .936 | +.942 | -.502 | -.174 | -.139 |
+| 1 | .1664 | .0669 | +.043 | .1766 | .970 | +.841 | -.294 | +.022 | -.490 |
+
+Frontier cells at n = 10000 and n = 20000: sd_t5 .0299-.0312 at n = 10000 and .0226-.0236
+at n = 20000; |corr_xt| .033-.089; var_ratio .944-.976 (n = 10000) and 1.014-1.026
+(n = 20000); corr_tu .781-.897; corr_xm2 -.313..-.497; corr_x3 -.082..-.284;
+corr_t3m2 -.022..+.157. s_gap (y-interior gap SD used by E13) is .083-.096 at n = 2000,
+.069-.085 at n = 10000 and .074-.085 at n = 20000. K cells n >= 2000 have no crossing
+(t5 nil, t5_rows = 0), so no joint diagnostic row is defined there.
+
+**Reading (INFERENCE, from the table).** The T55 §G sentence ("rho_hat and m2 share the
+same sample, so a high m2 lowers rho_hat and raises the threshold at once") does not hold
+for the anchor threshold t5: corr(x, t5) is small and positive (.033-.089 at the frontier,
+never near -0.3), and gap_var / (sd_x^2 + sd_t5^2) is .93-.98 (n = 2000, 10000) and
+1.01-1.03 (n = 20000), i.e. the gap variance is the additive sum of the two variances.
+t5 noise is dominated by the reset draw u (corr_tu .78-.98) and halves with n (.058 ->
+.030 -> .023). The negative statistic-boundary correlation lives in the interior threshold
+t3 instead: corr(x, t3) is negative in all nine frontier combinations (-.082 to -.284) and
+tracks m2 (corr(x, m2) -.23..-.50; corr(t3, m2) +.08..+.33 at n = 2000 and 20000, about
+zero at n = 10000). That asymmetry is why E3 and E5 differ: the interior threshold t3
+moves against rho_hat (E3 has the better 1/4 cell), while the anchor threshold t5 does not.
+
+## D. Pooled boundary, E12 and E13 arms (COMPUTATIONAL)
+
+Pooled boundary calibration t_pool from the cell's gate-open means (mean m1, mean u):
+H M = 10000 n = 2000 .3614-.3640; n = 10000 .3571-.3612; n = 20000 .3543-.3575; max
+|t_pool - rho*_H| = .00761 over all 24 H M = 10000 cells; H M = 2000 cells status ok in
+all 16 n >= 2000 cells; K n >= 2000 status 'no_crossing' (all 10), n = 200 status
+'undefined' (all 20). t_pool is close to the oracle boundary E0 uses but is estimated only
+from the cell's own rows.
+
+H M = 10000 regret (frontier; wrong-row counts in brackets out of 300; miss / 300 =
+9.2e-5 at 1/4, 1.6e-5 at 3/8, 1.26e-4 at 1/2):
+
+| rho | n | E0 | E2 | E3 | E5 | E12_0.25 | E12_0.5 | E12_0.75 | E12_1.0 | E13_0.25 | E13_0.5 | E13_1.0 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
