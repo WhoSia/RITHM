@@ -71,6 +71,7 @@ The three variance inputs differ by an order of magnitude: v_boot is 1.14-1.23x 
 cell (H M = 10000 rho = 1/4 n = 2000) was printed by a module smoke test after the prereg
 commit `15fa650` and before the confirmatory run; nothing in the prereg or the code changed
 after it.
+
 ## D. Confirmatory simulation (COMPUTATIONAL)
 
 H M = 10000 n = 2000 regret (E5 = T53 E5; arms as in the prereg):
@@ -155,3 +156,48 @@ three n. After K1-K5 no T55 arm survives: the E10 shrinkage arms clear K3 (1/4 i
 and the near-boundary cell 3/8; the E11_high arms win 1/2 and 3/8 decisively (.00013 and
 .00003) and lose 1/4 K3; E10_js_df is "release always" (c_df = 0) and fails at 3/8 and 1/2.
 
+## G. Reading (INFERENCE)
+
+- Every T55 arm is a monotone relocation of the same decision statistic (rho_hat against the
+  per-row threshold t5): shrinkage toward 0 and the lower-bound rule buy 1/4 with 1/2, the
+  upper-bound rule buys 1/2 and 3/8 with 1/4. That is the E3-E5 frontier of T53/T54 again,
+  now traced in finer steps; no arm beats the {E3, E5} pair and the oracle E0 (.00203/.00113)
+  is untouched. The core answer is NO.
+- The distribution-free variance bound is the binding weakness: the Popoviciu range bound
+  (9-13x v_emp) collapses the JS factor to 0 at rho <= 1/4 and makes E10_js_df release on
+  every row; the bootstrap 95% quantile (1.14-1.23x v_emp) moves rho_hat by 4-10%, a shift
+  comparable to the per-row threshold noise it was meant to repair.
+- What is left is not the scale of rho_hat but the joint noise of (rho_hat, t5): on the rows
+  where E3 and E5 disagree, rho_hat and m2 share the same sample, so a high m2 lowers
+  rho_hat and raises the threshold at once. No marginal transform of rho_hat fixes a
+  correlation between statistic and boundary; a joint (law, rho) noise model or an external
+  design-level boundary is the next lever.
+
+## H. Scope and non-claims
+
+Synthetic; worlds H and K only; two-point laws; dose-1 resets; 70 cells, one seed (T54
+streams reused, paired); rho_hat shape, variance inputs and bootstrap are cell-level design
+diagnostics, not per-row plug-ins; rho = 1 cost is the frozen-z mixture limit; diagnostics
+exploratory; no empirical data, no causal or welfare claim; 2.11 OPEN, all HOLDs remain.
+
+## I. Reproduction
+
+```
+ruby ruby/rithm211/r66_t55_study.rb                    # T51 kernel + pure-Ruby probe, 111 s
+RITHM_KERNELS=0 ruby ruby/rithm211/r66_t55_study.rb   # pure-Ruby simulator (same rows)
+ruby ruby/rithm211/test_r66_t55_rho_noise.rb           # 5 tests, 1198 assertions
+ruby ruby/bin/rithm verify                             # 13/13 suites including T55
+```
+R66_T55_RESULTS.json sha256 3049d0762e7d214c79f67eefb29cab3dba19261aeabd1e6dbb8992f1c316d510.
+Parity: seven cells (H/K, M = 2000/10000, n = 200/2000/10000/20000, rho = 1.0) recomputed
+under RITHM_KERNELS=0 give JSON strings identical to the stored cells; the full 70-cell
+pure-Ruby rerun was not run. No kernel export added (crate unchanged; rithm_t51_cell serves
+n = {200, 2000, 20000}, the ten n = 10000 cells are pure Ruby in both runs). Python +0 B.
+
+## J. Next steps
+
+1. The remaining frontier gap is the shared-sample correlation of rho_hat and t5, not the
+   marginal scale of rho_hat: a joint (law, rho) noise model, or a fixed design-level boundary
+   where the world permits it.
+2. Judge future arms against E0 (.00203/.00113 at n = 2000), not only against E5.
+3. Empirical data and response drift remain the binding gates.
