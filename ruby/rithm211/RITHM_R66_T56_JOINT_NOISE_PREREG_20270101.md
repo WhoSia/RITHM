@@ -1,0 +1,46 @@
+# RITHM-2.11 R66-T56 — joint (rho_hat, t5) noise: direct measurement, design-level pooled boundary and coupled-gap abstention: preregistration (2027-01-01)
+
+Base `WhoSia/RITHM` `main` `56c1775` (T55 receipt). Parents T55 `RITHM_R66_T55_RHO_NOISE_20261231.md` §G/§J, T54, T53, T52, T51, T50; OPEN, synthetic theory, no participant data. This file is the question, method and refutation rule committed BEFORE the T56 confirmatory run; the result is `RITHM_R66_T56_JOINT_NOISE_20270101.md`. Disclosure: the stored T55 JSON (seed 20261232) is public and was re-read for the K4 recheck; arm grids, prediction thresholds and design choices were set on development seed 991001. One exploratory diagnostic read of the confirmatory seed 20261232 (H M = 10000 gate-open interior rows: SD of rho_hat and t5 and their correlation, no arm code, scratch only) happened before this commit and is disclosed here; no T56 arm value on seed 20261232 was computed before it.
+
+## Question
+
+T55 applied nine rho_hat-noise arms (E10 James-Stein / empirical-Bayes shrinkage toward 0, E11 multiplier-bootstrap bounds) on the T53/T54 frame: K1 passed, K4 failed and after K1-K5 no arm survived; T55 §G read the remaining lever as the joint noise of (rho_hat, t5) ("on the rows where E3 and E5 disagree, rho_hat and m2 share the same sample, so a high m2 lowers rho_hat and raises the threshold at once") or an external design-level boundary. T56 asks: (1) why K4 fails structurally on the stored T55 numbers; (2) what the joint (rho_hat, t5) noise is on the gate-open rows, measured directly; (3) whether a threshold-side design-level fix - (a) shrinkage of the per-row anchor threshold t5 toward a cell-level pooled boundary t_pool (E12_lambda, lambda in {0.25, 0.5, 0.75, 1.0}), (b) coupled-gap abstention to E3 using the SD of the gap t5 - rho_hat instead of the marginal SD of rho_hat (E13_tau, tau in {0.25, 0.5, 1.0}) - beats the {E3, E5} frontier.
+
+## Frozen objects
+
+Worlds H and K, (m1, m2) = (2/5, 19/100), u = 4 / 35/11, baseline 33/20, rho*_H = 0.3563377855762418, E0..E6 and the full T55 70-cell frame unchanged: seed 20261232, T = 40 + 2 burn-in, M in {2000, 10000} with 600 / 300 replicates, reset budgets n in {200, 2000, 20000} plus the T55 probe n = 10000 at M = 10000 (10 cells), H rho in {0, 1/8, 1/4, 3/8, 1/2, 3/4, 9/10, 1} and K rho in {0, 1/2} (60 T54 cells + 10 probe cells = 70). T56 adds no cell and no simulator: the T51 kernel serves n in {200, 2000, 20000}; n = 10000 and rho = 1.0 use the pure-Ruby T50 simulator, exactly as T55.
+
+## K4 structural recheck (FACT, from the T55 code and stored JSON)
+
+Every T55 arm is a monotone nondecreasing function of x = rho_hat within a cell: E10_js_emp / js_boot / js_df multiply by a cell-constant c >= 0; E11_low_k / E11_high_k add -kappa s_used / +kappa s_used and E11_hb subtracts min(s_used, z_H); E10_eb_emp is x max(0, 1 - v_emp/x^2), nondecreasing on x > 0 and 0 for |x| <= sqrt(v_emp). release_from_law(L5, y) is nonincreasing in y, so each arm is the same per-row comparison x < T_a(row) with a shifted threshold T_a: the nine arms move one degree of freedom, release propensity. On the stored H M = 10000 rows the arm regrets at rho = 1/4 and rho = 1/2 are anti-ranked: Spearman rank correlation -0.917 (n = 2000), -0.883 (n = 10000), -0.800 (n = 20000) for (1/4, 1/2), and -0.967 / -0.917 / -0.917 for (1/4, 3/8). At n = 2000 the six arms with regret(1/4) <= E5(1/4) = .00286 have regret(1/2) .00415-.03244, all above E5(1/2) = .00289; the only arms at or below E5(1/2) (E11_high_1 .00013, E11_high_2 0) have regret(1/4) .00995 / .01980 above the K3 bound .00215. K4 therefore fails structurally inside the T55 family: no monotone relocation of x can pass K3 at 1/4 and the E5 bound at 1/2 at once.
+
+## New definitions (pre-registered)
+
+Per cell rows [m1, m2, x, u]: e2 = invert_boundary(m1, m2, u); s = s_hat(e2, n); open = s <= 0.15 (T53 gate); d2 = release_from_law(e2, x); anchor a = boundary_from_m1_u(m1, u); L5 = a when feasible else e2; d5 = release_from_law(L5, x); l3 = invert_e3(m1, m2, u); d3 = release_from_law(l3, x); interior = unconstrained_feasible(unconstrained(m1, m2, u)) non-nil; on gate-open rows t5 = release_threshold(L5) (T52 24-step bisection; nil when no crossing) and on gate-open interior rows t3 = release_threshold(l3).
+
+- Joint diagnostics (per cell, on gate-open rows with finite x and finite t5, d_g rows): sd_x, sd_t5 (ddof = 1), corr_xt = Pearson(x, t5), gap_sd = SD(t5 - x), var_ratio = gap_sd^2 / (sd_x^2 + sd_t5^2), corr_xm2, corr_tm2, corr_tu, corr_xu, mean t5; on gate-open interior rows with finite x and t3: sd_t3, corr_x3 = Pearson(x, t3), corr_t3m2; s_gap = SD(t5 - x) on the same rows (ddof = 1).
+- Pooled boundary t_pool (per cell): mean m1 and mean u over the cell's gate-open rows; boundary_from_m1_u(mean m1, mean u); t_pool = release_threshold(that law). pool_status: 'undefined' when there is no gate-open row; 'no_law' when the anchor law is infeasible; 'no_crossing' when the law fits but the threshold is nil; 'ok' when t_pool is finite.
+- E12_lambda (4 arms: E12_0.25, E12_0.5, E12_0.75, E12_1.0): gate-closed rows keep d2; gate-open rows with finite x, t5 and t_pool release iff x < (1 - lambda) t5 + lambda t_pool; any other gate-open row keeps d5.
+- E13_tau (3 arms: E13_0.25, E13_0.5, E13_1.0): gate-closed rows keep d2; gate-open interior rows with finite t3, t5, x use d3 when |t5 - x| <= tau s_gap and d5 otherwise; any other gate-open row keeps d5; when s_gap is undefined all gate-open rows keep d5.
+- 7 T56 arms. Every arm inherits the T53 gate (gate-closed rows equal E2), so every arm equals E2 at n = 200.
+
+## Pre-registered predictions
+
+- P0 (K4 recheck): on the stored R66_T55_RESULTS.json H M = 10000 cells, Spearman(regret across the nine T55 arms; rho = 1/4 vs 1/2) <= -0.7 and (1/4 vs 3/8) <= -0.7 at n = 2000, 10000, 20000; and every arm's code form is monotone nondecreasing in x.
+- P1 (identity): in all 70 T56 cells every inherited T50-T55 field (world, M, rho, n, reps, C_full_true, C_full_decimal, release_is_right, rho_sd_sqrtM, O3_E0_disagreements, E0, E1, E2, O1, O2, E3, E4, E5, E6, diag, branch, t53, threshold where present, rho_stats, arms) equals R66_T55_RESULTS.json.
+- P2 (joint-noise measurement, H M = 10000, frontier cells rho in {1/4, 3/8, 1/2}, n in {2000, 10000, 20000}): (a) |corr_xt| < 0.25 in all 9 combos; (b) sd_t5 in [0.045, 0.075] at n = 2000 and in [0.020, 0.040] at n = 10000 and n = 20000, and sd_t5 < sd_x in all 9; (c) var_ratio in [0.85, 1.15] in all 9; (d) corr_tu > 0.5 and corr_xm2 < -0.10 in all 9; (e) corr_x3 < -0.10 and corr_t3m2 > 0 in all 9 (the statistic-boundary anti-correlation lives in the interior threshold t3, not in the anchor threshold t5).
+- P3 (n = 200 defence and K negative control): all 20 n = 200 cells have gate_open = 0 and every T56 arm equals E2 in p_release and regret; all K cells with n >= 2000 have every T56 arm p_release = 0 and regret = 0.
+- P4 (pooled boundary calibration, H M = 10000, 8 rho x 3 n = 24 cells): pool_status = 'ok' and |t_pool - rho*_H| <= 0.02 in all 24; in all K cells with n >= 2000 pool_status = 'no_crossing'; in all n = 200 cells pool_status = 'undefined'.
+- P5 (core, H M = 10000): over the nine frontier comparisons (rho in {1/4, 3/8, 1/2} x n in {2000, 10000, 20000}) E12_1.0 has (a) mean regret below the E5 frontier mean and below the E3 frontier mean; (b) regret <= min(E3, E5) in at least 6 of the 9 comparisons.
+- P6 (direction): at rho = 1/2, n = 2000 and n = 10000: regret(E12_1.0) < regret(E5) and < regret(E3); at rho = 1/2 n = 2000: regret(E12_1.0) <= regret(E12_0.25).
+- P7 (coupled-gap E13, H M = 10000 n = 2000): for every tau in {0.25, 0.5, 1.0}: regret(E13_tau; 1/2) > regret(E5; 1/2) and regret(E13_tau; 3/8) > regret(E5; 3/8); E13_1.0 regret at 1/4 < E5 at 1/4. (The joint gap scale buys 1/4 with 1/2 and 3/8, the same 1-D trade-off.)
+- P8 (far cells): H M = 10000 rho in {3/4, 9/10, 1} at all three n: regret(E12_1.0) <= 0.001.
+
+## Kill criteria and refutation rule
+
+- K1 (n = 200 defence): an arm with gate_open > 0 in any n = 200 cell, or differing from E2 there, is killed.
+- K2 (K negative control): an arm with any p_release > 0 or regret > 0 on a K cell with n >= 2000 is killed.
+- K3 (rho = 1/4 price, T55 definition): an arm is killed if at H M = 10000 and any n in {2000, 10000, 20000} its regret(1/4) exceeds regret(E3; 1/4) + 0.15 (regret(E5; 1/4) - regret(E3; 1/4)).
+- K4 (Pareto): the T56 family fails if no arm satisfies K3 and regret(1/2) <= regret(E5; 1/2) at all three n in {2000, 10000, 20000} (H M = 10000).
+- K5 (boundary proximity): at H M = 10000 n = 2000 an arm is killed if regret(3/8) exceeds max(regret(E2; 3/8), regret(E5; 3/8)).
+- Verdict rule: PASS when P5(a), P5(b) hold and at least one E12 arm survives K1-K5; MIXED when E12_1.0 has the P5(a) mean win or P6 wins but is killed at K3/K5 or fails P5(b); NEGATIVE when no T56 arm improves the frontier mean and E13 predictions hold as negative. Each prediction is reported PASS / REFUTED / PARTIALLY REFUTED with numbers; no prediction, arm, grid value or threshold is changed after this commit. One confirmatory run on seed 20261232 and the 70-cell frame; synthetic only; no causal, welfare or empirical claim.
