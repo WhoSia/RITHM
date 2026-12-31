@@ -81,8 +81,9 @@ group-period = |C_full(rho_true; mu_true) - 33/20| when the decision is wrong, e
   {0, 1/4, 1/2} is below the mean of E1 regret there, and E2 regret <= E1 regret + 0.002 in each of
   the three cells.
 - P6 (M = 2000 direction). At H, M = 2000: E1 regret >= 0.008 at every rho in {0, 1/4, 1/2, 9/10}.
-- P7 (O3 exact identity). In all 12 cells, O3 and E0 give the same release decision in every
-  replicate (0 disagreements).
+- P7 (oracle-law identity). In the 8 H cells (both M, all four rho), the all-oracle O3 law and E0
+  give the same release decision in every replicate (0 disagreements); in the 4 K cells O3 never
+  releases (C_full(rho; K) > 33/20 for every rho in [0, 0.999], checked exactly up to 999/1000).
 
 Refutation rule: each prediction is reported PASS / REFUTED / PARTIALLY REFUTED with the numbers; no
 prediction, estimator, design or threshold is changed after the run. Stopping rule: one confirmatory
