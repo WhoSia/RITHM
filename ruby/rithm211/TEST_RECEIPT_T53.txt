@@ -1,0 +1,17 @@
+TestR66T53Adaptive#test_e5_anchors_both_branches_when_gate_open = 0.00 s = .
+TestR66T53Adaptive#test_anchor_sd_and_gate_on_exact_laws = 0.00 s = .
+TestR66T53Adaptive#test_e6_is_the_gated_t52_anchor = 0.00 s = .
+TestR66T53Adaptive#test_gate_closed_returns_e2_exactly = 0.00 s = .
+TestR66T53Adaptive#test_exact_design_gate_and_regions = 1.71 s = .
+TestR66T53Adaptive#test_saved_results_shape_and_t52_slice_identity = 0.00 s = .
+
+----------------------------------------------------------------------
+Ruby T53: 6 runs, 761 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+Ruby mainline: ruby ruby/bin/rithm verify -> 11/11 suites passed (T42, T43, T44, T48, T50, T51, T52, T53, SSM x3)
+Python regression: T45 3, T46 4, T47 7, T48 9, T49 6 -> 29 tests OK (numpy 2.5.4, scipy 1.18.1); Python bytes delta 0
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 + 2 t51 = 17 passed, 0 failed (crate unchanged)
+cargo clippy --offline --all-targets --target x86_64-unknown-linux-musl -- -D warnings: clean
+R66_T53_RESULTS.json sha256 6bc7dc03c7fb542c356911b040e3afb289df33108d59050ee3f194473157796c
+(kernel run 27 s; RITHM_KERNELS=0 pure-Ruby run 121 s: 36/36 cells byte-identical)
+bench (inherited T51 kernel re-run): t51_cell_n20000_reps100 624.76 ms -> 37.15 ms (16.82x, exact parity)
+prereg 719e1fd committed before the confirmatory run; all P1-P7 PASS.
