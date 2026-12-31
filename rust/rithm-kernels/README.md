@@ -19,6 +19,9 @@ Std-only `cdylib` kernels for RITHM. No external crates.
   - `rithm_t50_cell`: 4 doubles per replicate `[m1_hat, m2_hat, rho_hat, u_hat]`;
   - `src/t50.rs` matches the Ruby fallback draw order and summation order bit for bit
     (19.2x on `t50_cell_M2000_reps100`, `ruby/rithm211/test_r66_t50_projection.rb`).
+- RITHM-2.11 R66-T51 reset-budget sweep (`ruby/rithm211/r66_t51_kernel.rb`):
+  - `rithm_t51_cell`: the T50 kernel restricted to the T51 reset budgets {200, 2000, 20000};
+  - `src/t51.rs` delegates to `src/t50.rs` (same draw and summation order, bit-exact parity).
 
 Build and test (offline):
 
