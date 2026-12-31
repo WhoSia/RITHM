@@ -96,3 +96,79 @@ n = 200 safety.
   n = 2000: abstain 0 for kappa_high <= 1/2, > 0 for every kappa_high >= 2 arm (68-245 of
   300 H rows), kappa_high = 1 abstains only at rho 3/4 (2), 9/10 (18), 1 (179); H M = 2000
   n = 2000: abstain > 0 at (1,1) (326-448).
+- P5 PASS (core question: no Pareto win). At H M = 10000 n = 2000, none of the 24 arms has
+  regret(1/4) <= .00215 (= E3 .00203 + .15 x (E5 - E3)) and regret(1/2) <= .00289 (= E5).
+  The frontier: E5 .00286/.00289; E8(.25) .00239/.00390; E8(.5) .00230/.00453; E8(.75)
+  .00212/.00654; E9(.5) .00221/.00465; E7(3,3) .00276/.00402; E7(5,5) = E8(1) .00203/.00767.
+- P6 PASS. Symmetric kappa 1/4 regret .00286 (kappa <= 2) -> .00276 (3) -> .00203 (5), 1/2
+  regret .00289 -> .00402 -> .00767 (non-decreasing); E8 beta 0 -> 1: 1/4 .00286, .00239,
+  .00230, .00212, .00203; 1/2 .00289, .00390, .00453, .00654, .00767; E8(0) = E5 in all 60
+  cells; E8(1) = E3 (.00203 / .00767).
+- P7 PARTIALLY REFUTED. (a) rho = 3/8: all four regrets in [0.0015, 0.003] and E3 highest
+  PASS, but E2 is not the lowest (n = 2000: E0 .00216 < E2 .00218; n = 20000: E0 .00208 <
+  E5 .00210 < E2 .00221); (b) rho 9/10 and 1: E0 = E3 = E5 = 0 PASS; rho 3/4: E0 = E5 = 0
+  but E3 = .00035 (n = 2000) and .00070 (n = 20000) -> REFUTED for E3; (c) rho = 1/8:
+  E0/E3/E5 <= .0006 and E2 >= .004 PASS (.00040/.00060/.00060 vs .00837 at n = 2000).
+- P8 PASS. (a) K n >= 2000: p_release = 0 and regret = 0 in every arm (48 cells x arms);
+  (b) n = 200: E7(0,0) equals E2 exactly in all 20 cells (16 H + 4 K; the prereg said 16,
+  counting H only); (c) H M = 2000 n = 200: abstain > half in all 8 rho cells (443-585 of
+  600), E7(1,1) differs from E2 in all 8 and is worse in 5 (>= 3 as predicted).
+
+## E. Reading (INFERENCE)
+
+- The band is measurable and the normal formula is the wrong model: at n >= 2000 the
+  empirical SD of s_hat is 1.4-14.3x s_hat/sqrt(2(n-1)) and 1.7-23x the reset-only delta SE,
+  because the law-estimation noise (d1, d2 fixed in n) dominates at large n. The 1-Lipschitz
+  box is conservative (9.5-25.5x the empirical SD) and is what makes the abstain zone open.
+- The band is inert at the T53 threshold: at n = 2000/20000 c = 0.15 is 0.8-9.3 w_lip away
+  from s_hat, so the kappa grid <= 2 (n = 2000) and <= 5 (n = 20000) changes nothing and the
+  calibrated c_n changes zero decisions in all 60 cells. s_hat ~ sqrt(18/n) for every row, so
+  the gate is a step function of n with n* = 18/c^2 = 800, not a per-row selector.
+- Where the band bites (kappa_high >= 2 at n = 2000, any kappa >= 1 at M = 2000) abstain
+  sends rows to the ungated E3 law. That walks the E3-E5 trade-off: rho = 1/4 improves
+  (.00286 -> .00276 at kappa = 3) while rho = 1/2 degrades (.00289 -> .00402); at M = 2000
+  n = 200 it also loses the T53 n = 200 safety (E7(1,1) worse than E2 in 5 of 8 cells).
+- Selection-aware rho_hat: the E8 beta shrink and the E9 one-SE abstain trace the same
+  frontier (E8 .25/.5/.75/1 .00239/.00230/.00212/.00203 at 1/4 against .00390/.00453/.00654/
+  .00767 at 1/2). No arm beats the {E3, E5} pair. Answer to the core question: NO - no T54
+  mechanism brings rho = 1/4 to E3's .00203 while keeping E5's rho = 1/2 .00289; the best
+  compromise E8(.25) = E9(.25) is .00239/.00390 (-16% at 1/4, +35% at 1/2 vs E5).
+- Why: the rows where E3 and E5 disagree are interior rows with t5 <= rho_hat < t3. Their
+  rho_hat is <= .35 at rho = 1/4 and >= .34 at rho = 1/2 (dev seed), so rho_hat carries the
+  signal, but the per-row thresholds are noisy (t5 mean .342, t3 mean .401, sd .06 at
+  n = 2000, against rho*_H = .3563) and the noise-free fixed threshold E0 is .00203/.00113.
+  The gap is estimator noise, not a gate boundary; a gate on s_hat is blind to rho.
+- Scan boundary conditions: at rho = 3/8 (just above rho*_H, miss .00487) every arm is wrong
+  on ~40-55% of rows and E0/E5/E2 beat E3; at rho = 9/10 and 1 all arms are 0 at M = 10000.
+
+## F. Scope and non-claims
+
+Synthetic; worlds H and K only; two-point laws; dose-1 resets; 60 cells, one seed (the
+public T53 streams reused - paired, not independent); the box band uses cell-level measured
+d1, d2 and E9 uses the cell empirical s_rho (design diagnostics, not per-row plug-ins); the
+rho = 1 cost is the frozen-z mixture limit; diagnostics exploratory; no empirical data, no
+causal or welfare claim; 2.11 OPEN, all HOLDs remain.
+
+## G. Reproduction
+
+```
+ruby ruby/rithm211/r66_t54_study.rb                     # Rust kernel rithm_t51_cell, 88 s
+RITHM_KERNELS=0 ruby ruby/rithm211/r66_t54_study.rb    # pure-Ruby fallback, 237 s
+ruby ruby/rithm211/test_r66_t54_three_zone.rb          # 6 tests, 860 assertions
+ruby ruby/bin/rithm verify                             # 12/12 suites including T54
+cd rust/rithm-kernels && cargo test --release --offline && cargo clippy --all-targets -- -D warnings
+```
+R66_T54_RESULTS.json sha256 3805b49fbc73fad12d0981cd0a0c6159dc5280ef3c274ffed62db60e35f2c29f
+(kernel and pure-Ruby runs byte-identical). No kernel export added: the hot loop is the
+unchanged T51 simulator `rithm_t51_cell` (pure-Ruby fallback only for rho = 1); Rust 17
+tests passed, clippy clean (crate unchanged). Python 29 regression tests (T45-T49) OK;
+Python +0 B.
+
+## H. Next steps
+
+1. The remaining rho = 1/4 gap is estimator noise, not a gate problem: rho_hat noise
+   (SD .07-.10 at M = 10000) and per-row threshold noise (SD .06 at n = 2000). A joint
+   noise model or shrinkage with design-level priors is the only lever left on synthetic data.
+2. Judge any future arm against the oracle E0 frontier (.00203/.00113 at n = 2000), not
+   only against E5; the T52 threshold mix and the E8/E9 grids are one and the same trade-off.
+3. Empirical data and response drift remain the binding gates.
