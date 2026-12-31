@@ -92,3 +92,50 @@ H M = 10000 regret (frontier; wrong-row counts in brackets out of 300; miss / 30
 
 | rho | n | E0 | E2 | E3 | E5 | E12_0.25 | E12_0.5 | E12_0.75 | E12_1.0 | E13_0.25 | E13_0.5 | E13_1.0 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1/4 | 2000 | .00203 | .00774 | .00203 | .00286 | .00276 | .00230 | .00203 | .00203 | .00239 | .00221 | .00203 |
+| 1/4 | 10000 | .00359 | .00829 | .00286 | .00332 | .00332 | .00341 | .00350 | .00359 | .00304 | .00304 | .00286 |
+| 1/4 | 20000 | .00304 | .00783 | .00258 | .00286 | .00267 | .00276 | .00304 | .00295 | .00286 | .00267 | .00258 |
+| 3/8 | 2000 | .00216 | .00218 | .00276 | .00237 | .00237 | .00237 | .00226 | .00224 | .00247 | .00257 | .00273 |
+| 3/8 | 10000 | .00200 | .00195 | .00257 | .00203 | .00203 | .00208 | .00206 | .00201 | .00231 | .00245 | .00252 |
+| 3/8 | 20000 | .00208 | .00221 | .00265 | .00210 | .00208 | .00205 | .00208 | .00210 | .00237 | .00249 | .00262 |
+| 1/2 | 2000 | .00113 | .00691 | .00767 | .00289 | .00226 | .00151 | .00113 | .00138 | .00390 | .00465 | .00704 |
+| 1/2 | 10000 | .00163 | .00603 | .00641 | .00239 | .00189 | .00176 | .00176 | .00163 | .00339 | .00440 | .00603 |
+| 1/2 | 20000 | .00239 | .00830 | .00880 | .00327 | .00314 | .00289 | .00264 | .00239 | .00453 | .00566 | .00792 |
+
+- E12_1.0 equals the oracle-boundary E0 regret in 19 of 24 H M = 10000 cells (max
+  difference .00025, mean .00002): the pooled boundary recovers the oracle rule from the
+  cell's own gate-open means. Wrong rows at 1/2 n = 2000: E12_1.0 11 vs E5 23 vs E3 61;
+  n = 10000: 13 vs 19 vs 51; n = 20000: 19 vs 26 vs 70. At 3/8: 138/146/170 (n = 2000),
+  124/125/158 (n = 10000), 129/129/163 (n = 20000) for E12_1.0/E5/E3.
+- At rho = 1/4 E12_1.0 equals E3 and beats E5 at n = 2000 (22 wrong vs 31), but at
+  n = 10000 it has 39 wrong vs E3 31 and E5 36, and at n = 20000 32 wrong vs E3 28 and
+  E5 31. Even E0 (the exact boundary with the same noisy rho_hat) has 39 and 33 wrong
+  there: at 1/4 the interior-law E3 is better than the exact boundary itself by 4-8 rows.
+- E12_0.75 hits E0 at 1/2 n = 2000 (.00113) and 1/4 n = 2000 (.00203), and E12_0.25 is
+  the closest to E5 at 3/8; no lambda dominates the others in every cell.
+- E13 (coupled-gap abstention) is negative as predicted: at n = 2000 it raises regret at
+  3/8 (.00247-.00273 vs E5 .00237) and 1/2 (.00390-.00704 vs E5 .00289), and only buys
+  the 1/4 cell (E13_1.0 .00203 = E3 < E5 .00286). It reproduces the E5->E3 1-D trade-off.
+- M = 2000 H cells (n = 2000 and 20000): E12_1.0 is below E5 in 13 of 16 cells (e.g.
+  rho = 1/2 n = 2000 .00880 vs .00937; rho = 3/4 n = 2000 .00261 vs .00296; rho = 1
+  n = 2000 .00086 vs .00115), so the pooled boundary does not degrade the small-panel cells.
+
+## E. Pre-registered predictions (verdicts)
+
+- P0 PASS. Spearman values in §B all <= -0.7; the nine T55 arms are monotone nondecreasing
+  in x by code inspection.
+- P1 PASS. 70 T56 cells; all 1712 inherited T50-T55 field values equal `R66_T55_RESULTS.json`
+  (0 mismatches; E0-E6, diag, branch, t53, threshold, rho_stats, arms).
+- P2 (a) PASS. |corr_xt| .033-.089 in all 9 frontier combos (< 0.25).
+- P2 (b) PASS. sd_t5 .0577-.0587 (n = 2000), .0299-.0312 (n = 10000), .0226-.0236
+  (n = 20000), all inside the bands and all below sd_x (.0776-.1056).
+- P2 (c) PASS. var_ratio .941-.976 (n = 2000, 10000) and 1.014-1.026 (n = 20000), all in
+  [0.85, 1.15].
+- P2 (d) PASS. corr_tu .781-.975 (> 0.5); corr_xm2 -.228..-.497 (< -0.10) in all 9.
+- P2 (e) PARTIALLY REFUTED. corr_x3 < -0.10 in 8 of 9 (fails at n = 20000 rho = 1/4,
+  -0.082); corr_t3m2 > 0 at n = 2000 (+.180..+.310) and n = 20000 (+.081..+.157) but
+  -0.007..-0.022 at n = 10000. The t3 anti-correlation direction holds; the t3-m2 sign is
+  not uniform in n.
+- P3 PASS. All 20 n = 200 cells: gate_open = 0, pool 'undefined', every T56 arm equals E2
+  in p_release and regret; all 10 K cells with n >= 2000: every arm p_release = 0, regret = 0.
+- P4 PASS. All 24 H M = 10000 cells pool 'ok' with |t_pool - rho*_H| .00024-.00761 <= .02;
