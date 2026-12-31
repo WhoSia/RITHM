@@ -13,6 +13,7 @@ SUITES = %w[
   ruby/rithm211/test_r66_t43_moment_bounds.rb
   ruby/rithm211/test_r66_t44_measurement.rb
   ruby/rithm211/test_r66_t48_exact.rb
+  ruby/rithm211/test_r66_t50_projection.rb
   ruby/rithm210/p3/test_ssm_generative.rb
   ruby/rithm210/p3/test_ssm_activity.rb
   ruby/rithm210/p3/test_ssm_kernels.rb
