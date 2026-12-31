@@ -7,6 +7,7 @@
 //! given (source, receipts) pair and calls the kernel once per decision time.
 //! Setting `RITHM_KERNELS=0` keeps the original Python path.
 
+pub mod mt19937;
 pub mod sha256;
 
 use std::collections::HashMap;
