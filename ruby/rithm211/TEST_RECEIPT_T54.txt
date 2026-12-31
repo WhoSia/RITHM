@@ -1,0 +1,16 @@
+TestR66T54ThreeZone#test_lip_band_contains_s_hat_and_is_ordered = 0.00 s = .
+TestR66T54ThreeZone#test_gate_zones_and_thresholds = 0.00 s = .
+TestR66T54ThreeZone#test_band_closed_forms_on_exact_h_law = 0.00 s = .
+TestR66T54ThreeZone#test_saved_results_shape_and_t53_slice_identity = 0.01 s = .
+TestR66T54ThreeZone#test_e8_and_e9_endpoints_on_synthetic_rows = 0.00 s = .
+TestR66T54ThreeZone#test_reset_se_matches_numeric_fourth_moment = 0.00 s = .
+
+----------------------------------------------------------------------
+Ruby T54: 6 runs, 860 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+Ruby mainline: ruby ruby/bin/rithm verify -> 12/12 suites passed (T42, T43, T44, T48, T50, T51, T52, T53, T54, SSM x3)
+Python regression: T45 3, T46 4, T47 7, T48 9, T49 6 -> 29 tests OK (numpy 2.5.4, scipy 1.18.1); Python bytes delta 0
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 + 2 t51 = 17 passed, 0 failed (crate unchanged)
+cargo clippy --offline --all-targets --target x86_64-unknown-linux-musl -- -D warnings: clean
+R66_T54_RESULTS.json sha256 3805b49fbc73fad12d0981cd0a0c6159dc5280ef3c274ffed62db60e35f2c29f
+(kernel run 88 s; RITHM_KERNELS=0 pure-Ruby run 237 s: 60/60 cells byte-identical; rho = 1 cells pure Ruby in both)
+prereg 5c71b08 committed before the confirmatory run; P1 P3 P4 P5 P6 P8 PASS, P2 P7 PARTIALLY REFUTED.
