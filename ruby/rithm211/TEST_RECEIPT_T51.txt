@@ -1,0 +1,17 @@
+TestR66T51Sweep#test_saved_results_shape_and_t50_slice_identity = 0.00 s = .
+TestR66T51Sweep#test_reset_variance_coefficients_and_sds = 0.00 s = .
+TestR66T51Sweep#test_exact_release_regions_and_crossovers = 2.40 s = .
+TestR66T51Sweep#test_kernel_rejects_non_t51_budget_and_disabled_mode = 0.00 s = .
+TestR66T51Sweep#test_kernel_parity_at_small_and_large_budgets = 0.03 s = .
+TestR66T51Sweep#test_boundary_threshold_and_diagnostics = 0.00 s = .
+
+----------------------------------------------------------------------
+Ruby T51: 6 runs, 295 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+Ruby mainline: ruby ruby/bin/rithm verify -> 9/9 suites passed (T42, T43, T44, T48, T50, T51, SSM x3)
+Python regression: T45 3, T46 4, T47 7, T48 9, T49 6 -> 29 tests OK (numpy 2.5.4, scipy 1.18.1)
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 + 2 t51 = 17 passed, 0 failed
+cargo clippy --offline --all-targets --target x86_64-unknown-linux-musl -- -D warnings: clean
+R66_T51_RESULTS.json sha256 2e20c110577f174129532d1ff8320d95339bc287be4100d928e84c7ed4aa7a71
+(kernel run 17 s; RITHM_KERNELS=0 pure-Ruby halves M=10000 107 s + M=2000 69 s: 36/36 cells identical)
+bench: t51_cell_n20000_reps100 1121.85 ms -> 49.37 ms (22.72x, exact parity)
+prereg f321e9c committed before the confirmatory run; all P1-P7 PASS.
