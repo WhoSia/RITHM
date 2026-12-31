@@ -10,6 +10,7 @@
 pub mod mt19937;
 pub mod sha256;
 pub mod ssm;
+pub mod t50;
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
