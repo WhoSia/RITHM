@@ -71,3 +71,87 @@ The three variance inputs differ by an order of magnitude: v_boot is 1.14-1.23x 
 cell (H M = 10000 rho = 1/4 n = 2000) was printed by a module smoke test after the prereg
 commit `15fa650` and before the confirmatory run; nothing in the prereg or the code changed
 after it.
+## D. Confirmatory simulation (COMPUTATIONAL)
+
+H M = 10000 n = 2000 regret (E5 = T53 E5; arms as in the prereg):
+
+| rho | E0 | E2 | E3 | E5 | E10_js_emp | E10_js_boot | E10_js_df | E10_eb_emp | E11_low_1 | E11_low_2 | E11_high_1 | E11_high_2 | E11_hb |
+|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 0 | 0 | .00306 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | .00031 | .00061 | 0 |
+| 1/8 | .00040 | .00837 | .00060 | .00060 | .00020 | .00020 | 0 | .00060 | .00020 | 0 | .00279 | .01216 | .00040 |
+| 1/4 | .00203 | .00774 | .00203 | .00286 | .00203 | .00175 | 0 | .00221 | .00074 | .00018 | .00995 | .01980 | .00175 |
+| 3/8 | .00216 | .00218 | .00276 | .00237 | .00263 | .00268 | .00481 | .00263 | .00383 | .00460 | .00073 | .00003 | .00307 |
+| 1/2 | .00113 | .00691 | .00767 | .00289 | .00415 | .00440 | .03244 | .00490 | .01509 | .02816 | .00013 | 0 | .00754 |
+| 3/4 | 0 | .00035 | .00035 | 0 | 0 | 0 | .01288 | 0 | .00139 | .02263 | 0 | 0 | 0 |
+| 9/10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | .00726 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | .00173 | 0 | 0 | 0 |
+
+H M = 10000 n = 10000 (T55 probe):
+
+| rho | E0 | E2 | E3 | E5 | E10_js_emp | E10_js_boot | E10_js_df | E10_eb_emp | E11_low_1 | E11_low_2 | E11_high_1 | E11_high_2 | E11_hb |
+|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 0 | 0 | .00489 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | .00031 | 0 |
+| 1/8 | .00060 | .00718 | .00040 | .00040 | 0 | 0 | 0 | .00020 | 0 | 0 | .00219 | .00997 | .00020 |
+| 1/4 | .00359 | .00829 | .00286 | .00332 | .00203 | .00175 | 0 | .00258 | .00074 | .00028 | .01151 | .02330 | .00193 |
+| 3/8 | .00200 | .00195 | .00257 | .00203 | .00260 | .00266 | .00487 | .00273 | .00380 | .00465 | .00028 | .00002 | .00304 |
+| 1/2 | .00163 | .00603 | .00641 | .00239 | .00352 | .00365 | .02615 | .00415 | .01458 | .02841 | 0 | 0 | .00541 |
+| 3/4 | 0 | .00070 | .00070 | 0 | 0 | 0 | .00035 | 0 | .00035 | .01950 | 0 | 0 | .00035 |
+| 9/10 | 0 | .00048 | .00048 | 0 | 0 | 0 | 0 | 0 | 0 | .01162 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | .00058 | 0 | 0 | 0 |
+
+n = 20000 (inherited): E10_js_emp .00166/.00465 at 1/4 and 1/2 (E3 .00258, E5 .00286/.00327);
+E11_high_1 0 at 1/2, .01078 at 1/4. M = 2000 n = 2000 (G = 50): the arms collapse - E10_js_emp
+.03064 at 3/4, .17035 at rho = 1; E11_high_1 0 at 1/2 but .02279-.08769 at rho <= 1/2 and
+.04308 at rho = 0. K: every arm p_release = 0 and regret = 0 at n >= 2000 (all 26 K cells),
+and every arm equals E2 at n = 200.
+
+## E. Pre-registered predictions (verdicts)
+
+- P1 PASS. 60 T54 cells reproduce every inherited field of `R66_T54_RESULTS.json` (0
+  mismatches); 70 cells, ten with n = 10000 at M = 10000.
+- P2 PASS. (a) min rho_hat -0.266 at rho = 0, max 1.325/1.639/1.757 at 3/4, 9/10, 1;
+  (b) SD .0695-.1664 in all 8 cells; (c) skew > 0 in 7 of 8 (rho = 0 is -0.20); (d) mean - rho
+  > 0 in 6 of 8 (exactly the 6 positive cells from 1/8 up, boundary; at rho = 0 and 1/4 it is
+  -0.0008 and -0.0003). No projection or truncation of rho_hat.
+- P3 PASS. All 20 n = 200 cells: gate_open = 0, every T55 arm equals E2 in p_release and
+  regret.
+- P4 PASS. c_emp .912/.952/.964 > .85 at 1/4, 3/8, 1/2; c_emp .0035 < .05 at rho = 0; c_df
+  .000/.000/.493/.557 < .6; v_boot/v_emp 1.139-1.228 in [1.0, 1.4]; fallback 0.
+- P5 PASS (core question: no Pareto win). At H M = 10000 n = 2000 and n = 10000 no arm has
+  regret(1/4) <= E3(1/4) + 0.15 (E5(1/4) - E3(1/4)) and regret(1/2) <= E5(1/2). Arms that
+  clear the 1/4 bound (E10_js_emp, E10_js_boot, E10_js_df, E11_low_1, E11_low_2, E11_hb at
+  n = 2000; also E10_eb_emp at n = 10000) all exceed E5 at 1/2: .00352-.03244 against
+  .00239 at n = 10000, .00415-.03244 against .00289 at n = 2000.
+- P6 PASS. (a) E10_js_emp .00203/.00415 and E10_js_boot .00175/.00440: 1/4 <= E5 .00286,
+  1/2 >= E5 .00289; (b) E10_js_df .03244 >= E2 .00691 at 1/2; (c) E11_low_1 .00074 < E3
+  .00203 at 1/4 and .01509 > E5 .00289 at 1/2; (d) E11_high_1 .00013 < E5 at 1/2 and .00995
+  > E3 .00203 at 1/4.
+- P7 PARTIALLY REFUTED. (a) K n >= 2000: p_release = 0, regret = 0 in every arm PASS;
+  (b) K n = 200: every arm equals E2 PASS; (c) H rho = 0, n >= 2000: E10_js_emp and
+  E10_js_boot are 0 in all five cells, but E10_eb_emp is .00076 (M = 2000 n = 2000) and
+  .00107 (M = 2000 n = 20000) - nonzero, though below E5 .00275/.00183 - and 0 in the
+  M = 10000 cells: REFUTED for E10_eb_emp; (d) K n = 10000: p_release = 0 PASS.
+- P8 PASS. (a) rho = 3/8 E11_high_2 .00003 < min(E0 .00216, E2 .00218, E3 .00276, E5 .00237);
+  (b) rho = 3/8 E10_js_df .00481 and E11_low_1 .00383 > E3 .00276; (c) at 9/10 and 1 the six
+  named arms are 0 and E11_low_2 is .00726 at 9/10 (> 0).
+
+## F. Kill criteria K1-K5 (verdicts)
+
+| arm | K1 | K2 mean vs E3 .00174 | K3 1/4 bound (n = 2000 / 10000 / 20000) | K5 3/8 vs .00237 | verdict |
+|---|---:|---:|---:|---:|---|
+| E10_js_emp | pass | .00109 pass | pass (.00203/.00203/.00166) | .00263 KILL | killed K5 |
+| E10_js_boot | pass | .00108 pass | pass (.00175/.00175/.00157) | .00268 KILL | killed K5 |
+| E10_js_df | pass | .00425 KILL | pass (0/0/0) | .00481 KILL | killed K2 K5 |
+| E10_eb_emp | pass | .00125 pass | .00221 > .00215 KILL at n=2000 | .00263 KILL | killed K3 K5 |
+| E11_low_1 | pass | .00257 KILL | pass (.00074/.00074/.00046) | .00383 KILL | killed K2 K5 |
+| E11_low_2 | pass | .00781 KILL | pass (.00018/.00028/0) | .00460 KILL | killed K2 K5 |
+| E11_high_1 | pass | .00169 pass | .00995/.01151/.01078 KILL | .00073 pass | killed K3 |
+| E11_high_2 | pass | .00425 KILL | .01980/.02330/.02174 KILL | .00003 pass | killed K2 K3 |
+| E11_hb | pass | .00143 pass | pass (.00175/.00193/.00166) | .00307 KILL | killed K5 |
+
+K1 passes for all nine arms; K4 FAILS: no arm satisfies K3 and regret(1/2) <= E5(1/2) at all
+three n. After K1-K5 no T55 arm survives: the E10 shrinkage arms clear K3 (1/4 improves to
+.00175-.00203, at or below E3 .00203) but lose 1/2 (.00352-.00440 against E5 .00239-.00289)
+and the near-boundary cell 3/8; the E11_high arms win 1/2 and 3/8 decisively (.00013 and
+.00003) and lose 1/4 K3; E10_js_df is "release always" (c_df = 0) and fails at 3/8 and 1/2.
+
