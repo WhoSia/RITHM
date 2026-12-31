@@ -1,0 +1,26 @@
+TestR66T56JointNoise#test_k4_recheck_anti_ranked_t55_arms = 0.01 s = .
+TestR66T56JointNoise#test_pool_boundary_status_and_calibration = 0.00 s = .
+TestR66T56JointNoise#test_row_record_thresholds_at_exact_moments = 0.00 s = .
+TestR66T56JointNoise#test_stats_helpers = 0.00 s = .
+TestR66T56JointNoise#test_n200_defence_k_control_and_pool_status = 0.01 s = .
+TestR66T56JointNoise#test_saved_results_identity_and_shape = 0.01 s = .
+TestR66T56JointNoise#test_e12_and_e13_decisions = 0.00 s = .
+
+----------------------------------------------------------------------
+Ruby T56: 7 runs, 2404 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+Ruby mainline: ruby ruby/bin/rithm verify -> 15/15 suites passed (T42, T43, T44, T46/T49 exact, T48, T50, T51, T52, T53, T54, T55, T56, SSM x3)
+Python regression: T45 3, T46 4, T47 7, T48 9, T49 6 -> 29 tests OK; Python bytes delta 0
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 + 2 t51 = 17 passed, 0 failed (crate unchanged, 0 lines)
+cargo clippy --offline --all-targets --target x86_64-unknown-linux-musl -- -D warnings: 1 musl cdylib warning only (crate unchanged)
+R66_T56_RESULTS.json sha256 db24ad288937bc1770e07ff5569fbae734b200a1c4c01d1af3bbdc6edfe03741
+(study 153 s = T51 kernel cells + pure-Ruby n = 10000 probe and rho = 1.0; 70 cells; P1: 1712 inherited T55 fields equal, 0 mismatches)
+prereg 50be5cd committed and pushed before the confirmatory run; P0-P1, P3-P6, P8 PASS, P2(e) PARTIALLY REFUTED, P7 PASS; K1-K2 pass all seven arms, K3 kills every E12 arm at n = 10000/20000, K4 fails; verdict MIXED.
+
+Part B (Python to Ruby 1:1 port, ashraf_moments verify_feasibility.py):
+VerifyFeasibilityTest#test_stdout_matches_python_bytes = 0.10 s = .
+VerifyFeasibilityTest#test_registered_target_count = 0.00 s = .
+VerifyFeasibilityTest#test_infeasible_target_raises = 0.00 s = .
+Ruby verify_feasibility: 3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+byte parity: Ruby stdout == Python stdout == "Feasible integer moment pairs: 20/20\n" sha256 0e7516370a1448e54788b4463bf609c2e59cab957d43383b3df93d048d3c83a1 (cmp equal)
+speed: ruby 83.1 ms vs python 32.4 ms per in-process call (2.57x slower, 50-step big-int bitset DP; bench_verify_feasibility.rb, bench_verify_feasibility.rb N=100); subprocess min 112 ms vs 50 ms
+python file kept untouched: ruby/rithm211/post_audit/ashraf_moments/verify_feasibility.py (15 lines) is the registered receipt source; no .py deleted or edited.
