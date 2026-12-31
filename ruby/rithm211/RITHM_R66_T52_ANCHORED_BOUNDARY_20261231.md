@@ -85,7 +85,7 @@ K n = 200: unchanged at M = 10000; M = 2000 rho = 0 E2 .00550 -> E3 .00608 / E4 
 - What still binds after E3: at H M = 10000 rho = 1/2, 54-65 of the 55-70 wrong decisions are
   in the non-projection branch (E2 = E3 there); at rho = 1/4 the residue (13-26 boundary
   wrong at M = 10000) is rho_hat noise on boundary rows whose conditional mean is shifted up
-  by the same selection (mean rho_hat .2855 at rho = 1/4, n = 20000). The anchor fit was
+  by the same selection (mean rho_hat .2763 at rho = 1/4, n = 20000). The anchor fit was
   feasible on every boundary row (0 fallbacks in 36 cells).
 
 ## E. Scope and non-claims
