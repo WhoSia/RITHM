@@ -45,3 +45,50 @@ class TestR66T56JointNoise < Minitest::Test
     assert_equal 'ok', fit['status']
     assert_in_delta 0.35633779522776604, fit['t_pool'], 1e-9
     assert_equal 'no_crossing', R66T56Pool.fit([{ open: true, m1: 0.4, u: 35.0 / 11 }])['status']
+    assert_equal 'undefined', R66T56Pool.fit([{ open: false, m1: 0.4, u: 4.0 }])['status']
+    assert_equal 'no_law', R66T56Pool.fit([{ open: true, m1: 0.05, u: 4.0 }])['status']
+  end
+
+  def test_e12_and_e13_decisions
+    base = { open: true, interior: true, x: 0.35, t5: 0.34, t3: 0.40, d2: false, d3: true, d5: false }
+    recs = [base, base.merge(open: false, d2: true), base.merge(x: Float::NAN),
+            base.merge(interior: false, t3: nil), base.merge(x: 0.30)]
+    assert_equal [true, true, false, true, true], R66T56Gate.e12(recs, 1.0, 0.36)
+    assert_equal [false, true, false, false, true], R66T56Gate.e12(recs, 0.5, 0.36)
+    assert_equal [false, true, false, false, false], R66T56Gate.e12(recs, 1.0, nil)
+    assert_equal [true, true, false, false, true], R66T56Gate.e13(recs, 0.5, 0.10)
+    assert_equal [true, true, false, false, false], R66T56Gate.e13(recs, 0.25, 0.10)
+    assert_equal [false, true, false, false, false], R66T56Gate.e13(recs, 1.0, nil)
+  end
+
+  def test_saved_results_identity_and_shape
+    data = JSON.parse(File.read(File.join(__dir__, 'R66_T56_RESULTS.json')))
+    t55 = JSON.parse(File.read(File.join(__dir__, 'R66_T55_RESULTS.json')))
+    assert_equal 70, data['cells'].length
+    ref = t55['cells'].to_h { |c| [[c['world'], c['M'], c['rho'], c['n']], c] }
+    data['cells'].each do |c|
+      r = ref.fetch([c['world'], c['M'], c['rho'], c['n']])
+      %w[world M rho n reps C_full_true C_full_decimal release_is_right rho_sd_sqrtM
+         O3_E0_disagreements E0 E1 E2 O1 O2 E3 E4 E5 E6 diag branch t53 rho_stats arms].each do |k|
+        assert_equal r[k], c[k], k
+      end
+      assert_equal ARMS, c['arms_t56'].keys
+      assert c['joint'].key?('var_ratio')
+      assert c['pool'].key?('status')
+    end
+  end
+
+  def test_n200_defence_k_control_and_pool_status
+    data = JSON.parse(File.read(File.join(__dir__, 'R66_T56_RESULTS.json')))
+    n200 = data['cells'].select { |c| c['n'] == 200 }
+    assert_equal 20, n200.length
+    n200.each do |c|
+      assert_equal 0, c['t53']['gate_open']
+      assert_equal 'undefined', c['pool']['status']
+      ARMS.each do |a|
+        assert_in_delta c['E2']['p_release'], c['arms_t56'][a]['p_release'], 0.0
+        assert_in_delta c['E2']['regret'], c['arms_t56'][a]['regret'], 0.0
+      end
+    end
+    data['cells'].select { |c| c['world'] == 'K' && c['n'] >= 2000 }.each do |c|
+      assert_equal 'no_crossing', c['pool']['status']
