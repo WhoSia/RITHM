@@ -78,3 +78,50 @@ with n >= 2000. Interior-anchored rows at H M = 10000 rho = 1/2: 152 (n = 2000) 
 - P7 PASS (boundary-condition crossover, H M = 10000). rho = 1/2: E5 wrong 23 < E3 61
   (n = 2000), 26 < 70 (n = 20000). rho = 1/4: E3 .00203 < E5 .00286 and E3 .00258 < E5
   .00286: E3 stays strictly better where the interior anchor pays its small price.
+
+## D. Reading (INFERENCE)
+- The interior branch was the binding rho = 1/2 error mass (T52: 54-65 wrong at M = 10000).
+  On those rows the unconstrained (m1, m2, u) law has an upward-biased threshold and shares
+  m2 with rho_hat: a high m2 inflates v_hat (lower rho_hat) and raises the law's implied
+  threshold at once, so the plug-in release rule fires. E5 replaces that law with the (m1, u)
+  anchored boundary law: interior-branch wrong falls 54 -> 16 (n = 2000) and 65 -> 21
+  (n = 20000) while the boundary branch keeps E3's 7 / 5 wrong. E5 <= E2 in every one of the
+  24 H cells with n >= 2000.
+- The gate is a clean boundary condition: at n = 200 s_hat ~ 0.21-0.31 closes it and E5 is
+  literally E2; at n >= 2000 s_hat ~ 0.02-0.10 opens it and the anchor is used on every row.
+- The price of boundary priority is rho = 1/4: the interior anchor's threshold sits a little
+  below rho*_H (interior-branch wrong 9 -> 18 at n = 2000, 2 -> 5 at n = 20000), so E3 stays
+  strictly better at rho = 1/4 (P7b) while E5 is better at rho = 1/2 (P7a). At rho = 9/10,
+  M = 2000 E5 also removes the E2/E3 interior false releases (.01089 -> .00073).
+- Under K the anchored boundary law A = [[1/10, 11/25], [2/17, 15/17]] has no release
+  region at the exact moments (cost 1.736 > 1.65 at rho = 0), and no K row with n >= 2000
+  releases: the interior anchor does not break the negative control.
+
+## E. Scope and non-claims
+Synthetic; worlds H and K only; two-point laws; dose-1 resets; 36 cells, one seed (reused
+from the public T52 streams - paired, not independent); O1/O2/O3 oracle diagnostics; gate
+constant c = 0.15 and one anchor (m1, u) frozen by the prereg; diagnostics exploratory; no
+empirical data, no causal or welfare claim; 2.11 OPEN, all HOLDs remain.
+
+## F. Reproduction
+```
+ruby ruby/rithm211/r66_t53_study.rb                     # Rust kernel rithm_t51_cell, 27 s
+RITHM_KERNELS=0 ruby ruby/rithm211/r66_t53_study.rb    # pure-Ruby fallback, 121 s
+ruby ruby/rithm211/test_r66_t53_adaptive.rb            # 6 tests, 761 assertions
+ruby ruby/bin/rithm verify                             # 11/11 suites including T53
+cd rust/rithm-kernels && cargo test --release --offline && cargo clippy --all-targets -- -D warnings
+```
+R66_T53_RESULTS.json sha256 6bc7dc03c7fb542c356911b040e3afb289df33108d59050ee3f194473157796c
+(kernel and pure-Ruby runs byte-identical). T53 adds no kernel export: its hot loop is the
+unchanged T51 simulator served by the std-only Rust `rithm_t51_cell` (re-run bench
+`t51_cell_n20000_reps100` 624.76 ms -> 37.15 ms, 16.82x, exact parity); Rust 17 tests
+passed, clippy clean (crate unchanged).
+
+## G. Next steps
+1. Joint (law, rho) fit: the remaining rho = 1/4 residue is rho_hat selection noise (T52)
+   and the rho = 1/2 interior error is the m2-v/rho_hat coupling - a selection-aware rho_hat
+   or joint decision rule is the next tractable target.
+2. A threshold mix between the interior law and the (m1, u) anchor (dev-seed beta = 1/2)
+   would balance rho = 1/4 and rho = 1/2 further; it was not preregistered here.
+3. The gate could also use the (m2, u) anchor or a data-driven c; both were frozen out.
+4. Independent empirical data and response drift remain the binding gates.
