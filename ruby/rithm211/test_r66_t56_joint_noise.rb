@@ -92,3 +92,49 @@ class TestR66T56JointNoise < Minitest::Test
     end
     data['cells'].select { |c| c['world'] == 'K' && c['n'] >= 2000 }.each do |c|
       assert_equal 'no_crossing', c['pool']['status']
+      ARMS.each do |a|
+        assert_equal 0.0, c['arms_t56'][a]['p_release']
+        assert_equal 0.0, c['arms_t56'][a]['regret']
+      end
+    end
+    h = data['cells'].select { |c| c['world'] == 'H' && c['n'] >= 2000 }
+    assert(h.all? { |c| c['pool']['status'] == 'ok' })
+    assert(h.all? { |c| (c['pool']['t_pool'] - 0.3563377855762418).abs <= 0.02 })
+  end
+
+  def spearman(a, b)
+    ra = ranks(a)
+    rb = ranks(b)
+    n = ra.length
+    ma = ra.sum / n
+    mb = rb.sum / n
+    num = ra.zip(rb).sum { |x, y| (x - ma) * (y - mb) }
+    num / Math.sqrt(ra.sum { |x| (x - ma)**2 } * rb.sum { |y| (y - mb)**2 })
+  end
+
+  def ranks(v)
+    order = (0...v.length).sort_by { |i| v[i] }
+    r = Array.new(v.length)
+    i = 0
+    while i < v.length
+      j = i
+      j += 1 while j + 1 < v.length && v[order[j + 1]] == v[order[i]]
+      avg = (i + j) / 2.0 + 1.0
+      (i..j).each { |k| r[order[k]] = avg }
+      i = j + 1
+    end
+    r
+  end
+
+  def test_k4_recheck_anti_ranked_t55_arms
+    t55 = JSON.parse(File.read(File.join(__dir__, 'R66_T55_RESULTS.json')))
+    cells = t55['cells'].to_h { |c| [[c['world'], c['M'], c['rho'], c['n']], c] }
+    [2000, 10_000, 20_000].each do |n|
+      %w[0.5 0.375].each do |rho|
+        a = T55_ARMS.map { |k| cells[['H', 10_000, 0.25, n]]['arms'][k]['regret'] }
+        b = T55_ARMS.map { |k| cells[['H', 10_000, rho.to_f, n]]['arms'][k]['regret'] }
+        assert_operator spearman(a, b), :<=, -0.7, "n=#{n} rho=#{rho}"
+      end
+    end
+  end
+end
