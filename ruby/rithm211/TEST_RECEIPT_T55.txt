@@ -1,0 +1,25 @@
+TestR66T55RhoNoise#test_shrink_factors_and_bounds = 0.00 s = .
+TestR66T55RhoNoise#test_n200_defence_and_k_cells = 0.01 s = .
+TestR66T55RhoNoise#test_gate_law_and_corrected_rho = 0.00 s = .
+TestR66T55RhoNoise#test_saved_results_shape_and_t54_slice_identity = 0.01 s = .
+TestR66T55RhoNoise#test_multiplier_bootstrap_is_deterministic_and_bounded = 0.01 s = .
+
+----------------------------------------------------------------------
+Ruby T55: 5 runs, 1198 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+Ruby mainline: ruby ruby/bin/rithm verify -> 14/14 suites passed (T42, T43, T44, T46/T49 exact, T48, T50, T51, T52, T53, T54, T55, SSM x3)
+Python regression: T45 3, T46 4, T47 7, T48 9, T49 6 -> 29 tests OK (numpy 2.5.4, scipy 1.18.1); Python bytes delta 0
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 + 2 t51 = 17 passed, 0 failed (crate unchanged)
+cargo clippy --offline --all-targets --target x86_64-unknown-linux-musl -- -D warnings: clean (musl cdylib warning only)
+R66_T55_RESULTS.json sha256 3049d0762e7d214c79f67eefb29cab3dba19261aeabd1e6dbb8992f1c316d510
+(study 111 s = T51 kernel cells + pure-Ruby n = 10000 probe and rho = 1.0; seven-cell kernel/pure-Ruby parity: 7/7 identical JSON)
+prereg 15fa650 committed and pushed before the confirmatory run; P1-P6 P8 PASS, P7 PARTIALLY REFUTED; K1 passes all nine arms, K4 fails, no arm survives K1-K5.
+
+Part B (Python to Ruby 1:1 port, T46/T49 exact summaries):
+TestR66T46T49Exact#test_t46_exact_summary_reproduces_registered_bytes = 0.19 s = .
+TestR66T46T49Exact#test_t49_exact_summary_reproduces_registered_bytes = 0.03 s = .
+TestR66T46T49Exact#test_exact_costs_and_rat_format = 0.00 s = .
+TestR66T46T49Exact#test_transition_rows_and_stationary_distribution = 0.00 s = .
+Ruby T46/T49 exact: 4 runs, 42 assertions, 0 failures, 0 errors, 0 skips
+byte parity: JSON.generate(Ruby exact_summary) == Python json.dumps of R66_T46_RESULTS.json["exact"] (706 B) and R66_T49_RESULTS.json["exact"] (1523 B), identical bytes
+speed: ruby T46 0.186 s vs python 0.530 s (2.85x); ruby T49 0.028 s vs python 0.054 s (1.9x) (bench_r66_t46_exact.rb)
+python files kept: r66_t46_finite_persistence.py and r66_t49_combined_fiber.py are the registered receipt sources and still imported by test_r66_t46/47/48/49; no .py deleted or edited.
