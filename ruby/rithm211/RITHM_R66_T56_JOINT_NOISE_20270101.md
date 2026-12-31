@@ -139,3 +139,50 @@ H M = 10000 regret (frontier; wrong-row counts in brackets out of 300; miss / 30
 - P3 PASS. All 20 n = 200 cells: gate_open = 0, pool 'undefined', every T56 arm equals E2
   in p_release and regret; all 10 K cells with n >= 2000: every arm p_release = 0, regret = 0.
 - P4 PASS. All 24 H M = 10000 cells pool 'ok' with |t_pool - rho*_H| .00024-.00761 <= .02;
+  K n >= 2000 'no_crossing' (10/10); n = 200 'undefined' (20/20).
+- P5 PASS. Frontier mean over 9 comparisons: E12_1.0 .00226 < E5 .00267 < E3 .00426 (a);
+  E12_1.0 <= min(E3, E5) in 7 of 9 comparisons (b) (fails at 1/4 n = 10000 and n = 20000).
+- P6 PASS. rho = 1/2: n = 2000 E12_1.0 .00138 < E5 .00289 < E3 .00767; n = 10000 .00163
+  < .00239 < .00641; E12_1.0 .00138 <= E12_0.25 .00226 at n = 2000.
+- P7 PASS. n = 2000: 3/8 E13 .00247/.00257/.00273 > E5 .00237; 1/2 E13
+  .00390/.00465/.00704 > E5 .00289; 1/4 E13_1.0 .00203 < E5 .00286.
+- P8 PASS. H M = 10000 rho in {3/4, 9/10, 1} all three n: E12_1.0 regret 0 in 9 of 9
+  (<= .001).
+
+## F. Kill criteria K1-K5 and verdict
+
+- K1 (n = 200 defence): all 7 arms pass. K2 (K control): all 7 arms pass.
+- K3 (rho = 1/4 price): E12_0.25 fails all three n; E12_0.5 fails 2000 / 10000 / 20000;
+  E12_0.75 passes n = 2000 (.00203 <= .00215) but fails n = 10000 (.00350 > .00292) and
+  n = 20000 (.00304 > .00262); E12_1.0 fails n = 10000 (.00359 > .00292) and n = 20000
+  (.00295 > .00262); E13_1.0 passes K3 but fails K4-half and K5; E13_0.25/0.5 fail K3,
+  K4-half and K5.
+- K4 (Pareto): all E12 arms pass the 1/2 half (regret <= E5 at all three n) and K5
+  (regret(3/8) <= max(E2, E5)), but no arm passes K3 at all three n. **K4 still fails**:
+  zero arms survive K1-K5.
+- **Verdict: MIXED** (prereg rule: P5(a), P5(b) and P6 hold, but E12_1.0 is killed at K3
+  on rho = 1/4 at n = 10000 and n = 20000; E13 is NEGATIVE as predicted). E12_1.0 beats
+  E5 and E3 on the frontier mean and in 7 of 9 frontier comparisons; on rho = 1/4 it is
+  3-8 wrong rows behind E3 at n = 10000 and 20000 and 1 row behind E5 at n = 20000.
+
+## G. Reading (INFERENCE)
+
+- The joint noise named by T55 is additive and asymmetric: the anchor threshold t5 is an
+  independent reset-draw noise (corr with x ~ 0, SD halves with n), while the interior
+  threshold t3 is anti-correlated with rho_hat through m2. A marginal transform of x
+  (T55) cannot touch either; a threshold-side design-level boundary removes t5 noise
+  almost entirely (E12_1.0 equals E0 in 19 of 24 cells).
+- The residual obstruction is not threshold noise but the rho = 1/4 cell, where the
+  statistic-and-threshold correlation of the interior law t3 lets E3 beat even the exact
+  boundary E0 by 4-8 wrong rows at n = 10000/20000. That is a law-side effect, not a scale
+  effect of rho_hat or t5.
+- Scope: E12 pools moments over the cell's rows and presumes exchangeable replicates of
+  one law (a design-level boundary in the synthetic cell design). It is not a per-row
+  rule and does not transfer to a panel whose rows have different laws. Synthetic only:
+  no empirical, causal or welfare claim.
+
+## H. Part B — Python -> Ruby 1:1 port (ashraf_moments feasibility check)
+
+- Target: `ruby/rithm211/post_audit/ashraf_moments/verify_feasibility.py` (15 lines, stdlib
+  only; reads registered `moment_results.json`, 50-step integer bitset DP, prints one line)
+  -> `verify_feasibility.rb` (37 lines, same DP, same truncation mask and check).
