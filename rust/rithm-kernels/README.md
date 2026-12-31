@@ -1,14 +1,20 @@
 # rithm-kernels
 
-Std-only `cdylib` kernel for the RITHM P23 receipt-admissibility court
-(`tools/traffic_sources/p23_receipt_latency_court.py`). No external crates.
+Std-only `cdylib` kernels for RITHM. No external crates.
 
-- `rithm_p23_digest`: exact `Observation.digest` (SHA-256 of the Python repr
-  tuple) over ASCII fields, with the SHA-256 implementation in `src/sha256.rs`.
-- `rithm_p23_asof`: exact `asof(source, receipts, t)` selection: validates every
-  receipt and returns the visible source indices in the Python dict order.
-- Error codes match the Python `ValueError` cases: `-1` duplicate source
-  version, `-2` missing/corrupted/premature receipt, `-3` null output pointer.
+- P23 receipt-admissibility court (`tools/traffic_sources/p23_receipt_latency_court.py`):
+  - `rithm_p23_digest`: exact `Observation.digest` (SHA-256 of the Python repr
+    tuple) over ASCII fields, with the SHA-256 implementation in `src/sha256.rs`.
+  - `rithm_p23_asof`: exact `asof(source, receipts, t)` selection: validates every
+    receipt and returns the visible source indices in the Python dict order.
+  - Error codes match the Python `ValueError` cases: `-1` duplicate source
+    version, `-2` missing/corrupted/premature receipt, `-3` null output pointer.
+- RITHM-2.10 generative SSM simulation (`ruby/rithm210/p3/ssm_generative.rb`,
+  `ssm_activity.rb`):
+  - `rithm_ssm_run_stats`: 6 cells x 6 metrics (mean, sd) for replicates;
+  - `rithm_ssm_run_activity`: 6 cells x 2 epochs x 5 activity counters;
+  - `src/mt19937.rs` reproduces Ruby 3.3 `Random.new(seed)` (seed <= u32::MAX)
+    and `src/ssm.rs` matches the Ruby float order and Kahan-Babuska `Array#sum`.
 
 Build and test (offline):
 
@@ -24,3 +30,10 @@ Python `asof` when `RITHM_KERNELS=0`, when the library is missing or when an
 input is outside the exact kernel subset (non-ASCII strings, non-aware dates).
 `tools/traffic_sources/bench_rithm_kernels.py --out bench.csv` measures the
 before/after speedup.
+
+`ruby/rithm210/p3/ssm_kernels.rb` loads the same library through Fiddle and
+routes `Rithm210GenerativeSSM.run` / `Rithm210GenerativeSSMActivity.run` to the
+SSM exports; `RITHM_KERNELS=0` or a missing library keeps the original Ruby
+loop. `ruby/rithm210/p3/bench_ssm_kernels.rb --out bench.csv` measures the
+Ruby before/after speedup (`test_ssm_kernels.rb` is the parity test).
+
