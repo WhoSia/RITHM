@@ -1,0 +1,47 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# RITHM Ruby mainline entry point.
+#   ruby ruby/bin/rithm verify   run the Ruby 2.11 exact suites and SSM kernel checks
+#   ruby ruby/bin/rithm kernels  report whether the std-only rithm-kernels cdylib is available
+require 'json'
+require 'rbconfig'
+
+ROOT = File.expand_path('../..', __dir__)
+SUITES = %w[
+  ruby/rithm211/test_r66_t42_dependent_revision.rb
+  ruby/rithm211/test_r66_t43_moment_bounds.rb
+  ruby/rithm211/test_r66_t44_measurement.rb
+  ruby/rithm211/test_r66_t48_exact.rb
+  ruby/rithm210/p3/test_ssm_generative.rb
+  ruby/rithm210/p3/test_ssm_activity.rb
+  ruby/rithm210/p3/test_ssm_kernels.rb
+].freeze
+
+def usage
+  "Usage: ruby ruby/bin/rithm <verify|kernels>"
+end
+
+def run_suite(relative_path)
+  path = File.join(ROOT, relative_path)
+  ok = system(RbConfig.ruby, '-I', File.dirname(path), path)
+  puts "#{ok ? 'PASS' : 'FAIL'} #{relative_path}"
+  ok
+end
+
+command = ARGV.fetch(0, 'verify')
+case command
+when 'verify'
+  failed = SUITES.reject { |relative_path| run_suite(relative_path) }
+  puts "#{SUITES.length - failed.length}/#{SUITES.length} suites passed"
+  exit(failed.empty? ? 0 : 1)
+when 'kernels'
+  require File.join(ROOT, 'ruby', 'rithm210', 'p3', 'ssm_kernels')
+  puts JSON.generate(available: RithmKernelsRb.available?, path: RithmKernelsRb.library_path,
+                     abi_version: RithmKernelsRb::ABI_VERSION)
+when 'help', '-h', '--help'
+  puts usage
+else
+  warn usage
+  exit 2
+end
