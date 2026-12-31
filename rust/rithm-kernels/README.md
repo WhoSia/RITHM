@@ -15,6 +15,10 @@ Std-only `cdylib` kernels for RITHM. No external crates.
   - `rithm_ssm_run_activity`: 6 cells x 2 epochs x 5 activity counters;
   - `src/mt19937.rs` reproduces Ruby 3.3 `Random.new(seed)` (seed <= u32::MAX)
     and `src/ssm.rs` matches the Ruby float order and Kahan-Babuska `Array#sum`.
+- RITHM-2.11 R66-T50 baseline/reset simulator (`ruby/rithm211/r66_t50_sim.rb`):
+  - `rithm_t50_cell`: 4 doubles per replicate `[m1_hat, m2_hat, rho_hat, u_hat]`;
+  - `src/t50.rs` matches the Ruby fallback draw order and summation order bit for bit
+    (19.2x on `t50_cell_M2000_reps100`, `ruby/rithm211/test_r66_t50_projection.rb`).
 
 Build and test (offline):
 
