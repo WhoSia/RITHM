@@ -10,6 +10,7 @@ use crate::t50;
 pub const RESET_BUDGETS: [usize; 3] = [200, 2000, 20_000];
 
 /// Same rows as `t50::simulate_cell`; `None` when `reset_n` is not a T51 budget.
+#[allow(clippy::too_many_arguments)]
 pub fn simulate_cell(seed: u32, groups: usize, periods: usize, rho: f64, w1: f64,
                      qs: [f64; 2], reps: usize, reset_n: usize) -> Option<Vec<[f64; 4]>> {
     if !RESET_BUDGETS.contains(&reset_n) {
