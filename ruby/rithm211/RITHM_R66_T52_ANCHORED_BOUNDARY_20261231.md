@@ -68,3 +68,50 @@ K n = 200: unchanged at M = 10000; M = 2000 rho = 0 E2 .00550 -> E3 .00608 / E4 
   70/151 (46.4%) vs E3 2/151 (1.3%); n = 20000 E2 73/141 (51.8%) vs E3 0/141; rho = 0,
   n = 2000 E2 9/155 (5.8%) vs E3 0; n = 20000 E2 9/139 (6.5%) vs E3 0.
 
+## D. Reading (INFERENCE)
+- The E2 boundary branch is selection-biased. Conditioning on u_hat > u_B(m1, m2) leaves E2's
+  boundary law with release threshold rho* mean .246 (SD .082) at H M = 10000 rho = 0
+  n = 20000 and .233 at rho = 1/4 (exact rho*_H = .3563), so its law alone says "no release"
+  on 46-52% of boundary rows at rho = 1/4. Anchoring on u recovers the threshold: E3 .358
+  (SD .022) / E4 .369, n = 2000 .376, and 0-2 law-only wrong rows.
+- The T51 H floor falls where the anchor acts. Mean regret over rho {0, 1/4, 1/2} at M = 10000
+  E2 -> E3: .00590 -> .00323 (n = 2000) and .00650 -> .00379 (n = 20000), -45% / -42%; at
+  M = 2000 .01522 -> .00784 and .01573 -> .00758, -48% / -52% (E4 slightly lower still).
+  rho = 0 errors vanish at n >= 2000 (E3 = 0 = O1); rho = 1/4 falls 74% / 67% at M = 10000
+  (.00774 -> .00203; .00783 -> .00258) and 45% / 39% at M = 2000.
+- Trade-off: at rho = 1/2 E3 adds +.0008 (n = 2000) and +.0005 (n = 20000) at M = 10000 and
+  +.0012/+.0016 at M = 2000, and at n = 200 the exact high-u band fires: rho = 1/2 regret
+  .00515 -> .01018 (M = 10000) and .01006 -> .01421 (M = 2000). The anchor needs n >= 2000.
+- What still binds after E3: at H M = 10000 rho = 1/2, 54-65 of the 55-70 wrong decisions are
+  in the non-projection branch (E2 = E3 there); at rho = 1/4 the residue (13-26 boundary
+  wrong at M = 10000) is rho_hat noise on boundary rows whose conditional mean is shifted up
+  by the same selection (mean rho_hat .2855 at rho = 1/4, n = 20000). The anchor fit was
+  feasible on every boundary row (0 fallbacks in 36 cells).
+
+## E. Scope and non-claims
+Synthetic; worlds H and K only; two-point laws; dose-1 resets; 36 cells, one seed; O1/O2/O3
+oracle diagnostics; threshold and branch diagnostics exploratory; no empirical data, no
+causal or welfare claim; 2.11 OPEN, all HOLDs remain.
+
+## F. Reproduction
+```
+ruby ruby/rithm211/r66_t52_study.rb                     # Rust kernel rithm_t51_cell, 28 s
+RITHM_KERNELS=0 ruby ruby/rithm211/r66_t52_study.rb    # pure-Ruby fallback, 182 s
+ruby ruby/rithm211/test_r66_t52_anchor.rb               # 7 tests, 878 assertions
+ruby ruby/bin/rithm verify                             # 10/10 suites including T52
+cd rust/rithm-kernels && cargo test --release --offline && cargo clippy --all-targets -- -D warnings
+```
+R66_T52_RESULTS.json sha256 ec3f94da56ed26d960db49c9f0049b5d2ec3f7c4d9e8c1e90b6685a4832e586a
+(kernel and pure-Ruby runs byte-identical). T52 adds no kernel export: its hot loop is the
+unchanged T51 simulator, served by the std-only Rust `rithm_t51_cell` (24.85x, exact parity
+on `t51_cell_n20000_reps100`, 1239.04 ms -> 49.86 ms); Rust 17 tests passed, clippy clean.
+
+## G. Next steps
+1. The interior (non-projection) branch is now the binding error source at rho = 1/2:
+   unconstrained law from noisy (m1, m2, u) with 54-65 wrong of 55-70. A joint
+   moment-weighted fit there (T50 §G.1) is the next tractable target.
+2. The rho = 1/4 residue is conditional rho_hat selection noise, not law bias: a joint
+   (law, rho) decision rule or a selection-aware rho_hat correction.
+3. An adaptive anchor rule (use u only when an estimated SD(u_hat) is below the baseline
+   boundary noise) would keep the n >= 2000 gains without the n = 200 false band.
+4. Independent empirical data and response drift remain the binding gates.
