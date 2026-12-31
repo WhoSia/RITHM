@@ -186,3 +186,48 @@ H M = 10000 regret (frontier; wrong-row counts in brackets out of 300; miss / 30
 - Target: `ruby/rithm211/post_audit/ashraf_moments/verify_feasibility.py` (15 lines, stdlib
   only; reads registered `moment_results.json`, 50-step integer bitset DP, prints one line)
   -> `verify_feasibility.rb` (37 lines, same DP, same truncation mask and check).
+- Byte parity: Ruby stdout == Python stdout == "Feasible integer moment pairs: 20/20\n"
+  (sha256 0e7516370a1448e54788b4463bf609c2e59cab957d43383b3df93d048d3c83a1; `cmp` equal).
+  `test_verify_feasibility.rb`: 3 runs, 6 assertions, 0 failures (asserts the Python
+  stdout sha256, the 20 registered targets and an infeasible-target raise).
+- Timing (same machine, same 50-step DP): Ruby 83.1 ms vs Python 32.4 ms per in-process
+  call (N = 100 Ruby bench, N = 20 x 5 Python timeit) — Ruby is 2.57x slower on this
+  big-integer bitset DP; subprocess min 112 ms (Ruby) vs 50 ms (Python). Absolute cost is
+  under 0.12 s, so no acceleration is warranted; the Python file is untouched (Python +0 B).
+
+## I. Verification
+
+- `ruby ruby/rithm211/test_r66_t56_joint_noise.rb`: 7 runs, 2404 assertions, 0 failures.
+- `ruby ruby/bin/rithm verify`: 15/15 suites PASS (T42, T43, T44, T46/T49 exact, T48,
+  T50-T56, SSM x3).
+- `ruby ruby/rithm211/post_audit/ashraf_moments/test_verify_feasibility.rb`: 3 runs,
+  6 assertions, 0 failures; standalone script output byte-identical to the Python script.
+- Python regression (T45 3, T46 4, T47 7, T48 9, T49 6): 29 tests OK; no `.py` file changed
+  (Python +0 B). Rust crate untouched (0 lines; the T51 kernel binary built from the same
+  source serves n in {200, 2000, 20000}).
+- No workflow file touched.
+
+## J. Reproduction
+
+```
+ruby ruby/rithm211/r66_t56_study.rb                  # 70 cells, ~153 s
+ruby ruby/rithm211/test_r66_t56_joint_noise.rb       # 7 tests, 2404 assertions
+ruby ruby/bin/rithm verify                           # 15/15 suites
+ruby ruby/rithm211/post_audit/ashraf_moments/verify_feasibility.rb
+ruby ruby/rithm211/post_audit/ashraf_moments/bench_verify_feasibility.rb
+python3 ruby/rithm211/post_audit/ashraf_moments/verify_feasibility.py   # byte-identical
+```
+
+R66_T56_RESULTS.json sha256 db24ad288937bc1770e07ff5569fbae734b200a1c4c01d1af3bbdc6edfe03741.
+
+## K. Next steps
+
+1. rho = 1/4: measure why the interior-law threshold t3 beats the exact boundary E0 by
+   4-8 rows at n = 10000/20000; candidate: shrink the interior threshold t3 toward the
+   pooled boundary (E12 shrank t5 only), or a combined pooled-moment estimator using
+   (m1, m2, u).
+2. E12 presumes exchangeable replicate rows; a single-sample version that pools over
+   agents/groups inside one row is open and needs its own preregistration.
+3. Keep the two negative results together: T55 rho_hat scale transforms and T56 E13
+   coupled-gap abstention both reproduce the E3-E5 1-D trade-off; E12 is the first arm
+   that lowers the frontier mean, and it does it on the threshold side, not on rho_hat.
