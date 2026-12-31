@@ -18,6 +18,7 @@ SUITES = %w[
   ruby/rithm211/test_r66_t52_anchor.rb
   ruby/rithm211/test_r66_t53_adaptive.rb
   ruby/rithm211/test_r66_t54_three_zone.rb
+  ruby/rithm211/test_r66_t55_rho_noise.rb
   ruby/rithm210/p3/test_ssm_generative.rb
   ruby/rithm210/p3/test_ssm_activity.rb
   ruby/rithm210/p3/test_ssm_kernels.rb
