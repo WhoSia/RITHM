@@ -1,0 +1,18 @@
+TestR66T52Anchor#test_exact_moment_release_regions_with_anchor_bands = 0.42 s = .
+TestR66T52Anchor#test_saved_results_shape_and_t51_slice_identity = 0.00 s = .
+TestR66T52Anchor#test_fallbacks_equal_e2 = 0.00 s = .
+TestR66T52Anchor#test_projection_branch_and_threshold = 0.01 s = .
+TestR66T52Anchor#test_anchored_fits_recover_h_at_the_exact_moments = 0.00 s = .
+TestR66T52Anchor#test_e3_and_e4_replace_only_the_projected_branch = 0.00 s = .
+TestR66T52Anchor#test_anchor_feasibility_edges_at_exact_moments = 0.00 s = .
+
+----------------------------------------------------------------------
+Ruby T52: 7 runs, 878 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+Ruby mainline: ruby ruby/bin/rithm verify -> 10/10 suites passed (T42, T43, T44, T48, T50, T51, T52, SSM x3)
+Python regression: T45 3, T46 4, T47 7, T48 9, T49 6 -> 29 tests OK (numpy 2.5.4, scipy 1.18.1); Python bytes delta 0
+cargo test (x86_64-unknown-linux-musl): 4 lib + 6 kernel + 3 ssm + 2 t50 + 2 t51 = 17 passed, 0 failed (crate unchanged)
+cargo clippy --offline --all-targets --target x86_64-unknown-linux-musl -- -D warnings: clean
+R66_T52_RESULTS.json sha256 ec3f94da56ed26d960db49c9f0049b5d2ec3f7c4d9e8c1e90b6685a4832e586a
+(kernel run 28 s; RITHM_KERNELS=0 pure-Ruby run 182 s: 36/36 cells byte-identical)
+bench (inherited T51 kernel re-run): t51_cell_n20000_reps100 1239.04 ms -> 49.86 ms (24.85x, exact parity)
+prereg 3270b6f committed before the confirmatory run; all P1-P7 PASS.
