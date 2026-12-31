@@ -45,7 +45,7 @@ class TestR66T51Sweep < Minitest::Test
   def test_kernel_parity_at_small_and_large_budgets
     skip 'rithm-kernels cdylib not built' unless R66T51Kernel.available?
     [200, 20_000].each do |n|
-      args = { world: K, groups: 4, periods: 6, rho: 0.25, reps: 3, reset_n: n, seed: 20_261_232 }
+      args = { world: K, groups: 5, periods: 8, rho: 0.5, reps: 2, reset_n: n, seed: 20_261_232 }
       rb = R66T50Sim.simulate_cell(**args)
       kr = R66T51Kernel.simulate_cell(**args)
       refute_nil kr
