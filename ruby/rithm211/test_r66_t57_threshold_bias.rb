@@ -72,3 +72,62 @@ class TestR66T57ThresholdBias < Minitest::Test
     assert_equal %w[E12_0.75 E12_1.0], audit['survivors_recalibrated']
   end
 
+  def test_gate_defence_control_and_invariants
+    data = load_results('R66_T57_RESULTS.json')
+    n200 = data['cells'].select { |c| c['n'] == 200 }
+    assert_equal 20, n200.length
+    n200.each do |c|
+      assert_equal 'undefined', c['pool3']['status']
+      ARM_LIST.each do |a|
+        assert_in_delta c['E2']['p_release'], c['arms_t57'][a]['p_release'], 0.0
+        assert_in_delta c['E2']['regret'], c['arms_t57'][a]['regret'], 0.0
+      end
+    end
+    k = data['cells'].select { |c| c['world'] == 'K' && c['n'] >= 2000 }
+    assert_equal 10, k.length
+    k.each do |c|
+      assert_equal 'no_crossing', c['pool3']['status']
+      ARM_LIST.each do |a|
+        assert_equal 0.0, c['arms_t57'][a]['p_release']
+        assert_equal 0.0, c['arms_t57'][a]['regret']
+      end
+    end
+    data['cells'].each do |c|
+      b = c['bias57']
+      assert_equal b['flip_net'], b['e0_wrong'] - b['e3_wrong']
+      assert_equal b['flip_net'], b['flip_a'] - b['flip_b']
+    end
+  end
+
+  def test_measured_bias_and_flip_rows
+    data = load_results('R66_T57_RESULTS.json')
+    idx = data['cells'].to_h { |c| [[c['world'], c['M'], c['rho'], c['n']], c] }
+    h24 = [0.0, 0.125, 0.25, 0.375, 0.5, 0.75, 0.9, 1.0].product([2000, 10_000, 20_000])
+                                                 .map { |rho, n| idx.fetch(['H', 10_000, rho, n]) }
+    h24.each do |c|
+      b = c['bias57']
+      assert_operator b['t3_rows'], :>=, 100
+      assert_operator b['b3'], :>, 0.0
+      assert_operator b['b3'], :>, b['b5'].abs
+      assert_in_delta 0.0, b['b5'], 0.010
+      assert_equal 'ok', c['pool3']['status']
+    end
+    [0.25, 0.375, 0.5].product([2000, 10_000, 20_000]).each do |rho, n|
+      b = idx.fetch(['H', 10_000, rho, n])['bias57']
+      assert_operator b['frac_t3_above_star'], :>=, 0.70
+      assert_operator b['frac_t3_above_pool'], :>=, 0.70
+      assert_in_delta 0.5, b['frac_t5_above_star'], 0.15
+    end
+    assert_equal 8, idx.fetch(['H', 10_000, 0.25, 10_000])['bias57']['flip_net']
+    assert_equal 5, idx.fetch(['H', 10_000, 0.25, 20_000])['bias57']['flip_net']
+  end
+
+  def test_k3_audit_recomputes_from_stored_t56
+    data = load_results('R66_T57_RESULTS.json')
+    fresh = R66T57K3Audit.audit(R66T57K3Audit.load_cells)
+    assert_equal fresh, data['k3_audit']
+    assert_equal %w[E12_0.75 E12_1.0], fresh['survivors_recalibrated']
+    assert_equal [], fresh['survivors_original']
+    refute fresh['e0_passes_original_k3']
+  end
+end
