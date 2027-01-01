@@ -1,0 +1,18 @@
+Ruby T57: 6 runs, 2872 assertions, 0 failures, 0 errors, 0 skips (Ruby 3.3.8, minitest 6.1.0)
+TestR66T57ThresholdBias#test_measured_bias_and_flip_rows = 0.01 s = .
+TestR66T57ThresholdBias#test_bias_stats_and_flip_identity = 0.00 s = .
+TestR66T57ThresholdBias#test_pool3_and_gate_decisions = 0.00 s = .
+TestR66T57ThresholdBias#test_k3_audit_recomputes_from_stored_t56 = 0.02 s = .
+TestR66T57ThresholdBias#test_saved_results_identity_and_shape = 0.03 s = .
+TestR66T57ThresholdBias#test_gate_defence_control_and_invariants = 0.02 s = .
+Ruby mainline: ruby ruby/bin/rithm verify -> 16/16 suites passed (T42, T43, T44, T46/T49 exact, T48, T50, T51, T52, T53, T54, T55, T56, T57, SSM x3)
+T57 suite in the Ruby mainline output: 6 runs, 2872 assertions, 0 failures, 0 errors, 0 skips
+Python: no .py file changed (Python +0 B); Python regression suites untouched
+Rust: crate unchanged (0 lines); the release cdylib was rebuilt from the same source only to serve the T51 kernel cells (rust-lld linker with system lib symlinks, Fiddle load ABI 1 available true)
+Workflow files: 0 changed
+R66_T57_RESULTS.json sha256 6daa69a0156b733affe115805da42ce8992792c825296a681003050839d9f86c (77 lines, 70 cells, seed 20261232)
+study run: ruby ruby/rithm211/r66_t57_study.rb -> 226 s (70 cells; n in {200, 2000, 20000} on the T51 kernel, n = 10000 probe and rho = 1.0 on the pure-Ruby T50 simulator)
+prereg 181a249 committed and pushed before the confirmatory run (P0 PASS; P1 PASS; P2 PASS; P3 PASS; P4 PARTIALLY REFUTED; P5 PARTIALLY REFUTED; P6 PASS; P7 PARTIALLY REFUTED; verdict NEGATIVE)
+P0 identity: 1890 inherited T56 field values equal R66_T56_RESULTS.json, 0 mismatches (70 cells x 27 keys plus the H M = 10000 threshold field)
+K3 audit on stored R66_T56_RESULTS.json: E0 fails the original K3 at rho = 1/4 n = 10000/20000; survivors under K3' = E12_0.75, E12_1.0
+T57 arms: E14_0.25, E14_0.5, E14_0.75, E14_1.0, E15; no T57 arm survives the recalibrated gate; frontier mean E12_1.0 .00226, E15 .00233, E14_1.0 .00237
