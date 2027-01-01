@@ -81,3 +81,99 @@ still +.008 high (q1 > s from the fitted moments) while t_pool is within .001: t
 m2 moment carries panel-level noise that does not shrink with the reset budget n. K cells
 n >= 2000: no_crossing 10/10; n = 200 cells: undefined 20/20.
 
+## F. T57 arms, gates and verdict (COMPUTATIONAL)
+
+Frontier H M = 10000 regret (E0 .00203/.00359/.00304; E3 .00203/.00286/.00258; E5
+.00286/.00332/.00286 at 1/4 n = 2000/10000/20000):
+
+| rho | n | E0 | E3 | E5 | E12_0.75 | E12_1.0 | E14_0.25 | E14_0.5 | E14_0.75 | E14_1.0 | E15 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1/4 | 2000 | .00203 | .00203 | .00286 | .00203 | .00203 | .00184 | .00175 | .00166 | .00175 | .00203 |
+| 1/4 | 10000 | .00359 | .00286 | .00332 | .00350 | .00359 | .00286 | .00304 | .00322 | .00332 | .00368 |
+| 1/4 | 20000 | .00304 | .00258 | .00286 | .00304 | .00295 | .00258 | .00267 | .00276 | .00304 | .00249 |
+| 3/8 | 2000 | .00216 | .00276 | .00237 | .00226 | .00224 | .00276 | .00265 | .00258 | .00242 | .00232 |
+| 3/8 | 10000 | .00200 | .00257 | .00203 | .00206 | .00201 | .00247 | .00244 | .00232 | .00205 | .00195 |
+| 3/8 | 20000 | .00208 | .00265 | .00210 | .00208 | .00210 | .00258 | .00252 | .00227 | .00211 | .00223 |
+| 1/2 | 2000 | .00113 | .00767 | .00289 | .00113 | .00138 | .00654 | .00465 | .00314 | .00214 | .00151 |
+| 1/2 | 10000 | .00163 | .00641 | .00239 | .00176 | .00163 | .00515 | .00440 | .00327 | .00201 | .00163 |
+| 1/2 | 20000 | .00239 | .00880 | .00327 | .00264 | .00239 | .00754 | .00603 | .00427 | .00251 | .00314 |
+
+Frontier mean (9 cells): E0 .00223, E12_1.0 .00226, E15 .00233, E14_1.0 .00237, E5 .00267,
+E14_0.75 .00283, E14_0.5 .00335, E14_0.25 .00381, E3 .00426. All five arms pass K1 (n = 200
+equals E2) and K2 (K cells zero). E14 moves monotonically from E3 to the pooled boundary
+as lambda rises and restores the 1/2 ordering (E14_1.0 .00201/.00251 vs E5 .00239/.00327 at
+n = 10000/20000) at the cost of the 1/4 bias gain. E14_1.0 fails the recalibrated gate at
+K5 only (3/8 n = 2000 .00242 > max(E2 .00218, E5 .00237) = .00237); E15 fails K3' at 1/4
+n = 10000 only (.00368 > .00359, one wrong row, 40 vs 39); E14_0.25 / 0.5 / 0.75 fail the
+1/2 condition. Under the original K3 every T57 arm is killed: E14_0.25 passes K3 at all
+three n but fails the 1/2 condition and K5; E14_0.5, E14_0.75, E14_1.0 and E15 fail K3 at
+1/4 n = 10000 (E15 passes n = 20000). **No T57 arm survives the
+recalibrated gate and none beats E12_1.0's frontier mean: verdict NEGATIVE** (the T56 §K
+remedies do not beat the frontier; the repair is the K3 recalibration of §D, not a new arm).
+
+## G. Pre-registered predictions (verdicts)
+
+- P0 PASS. 1890 inherited T56 fields equal, 0 mismatches.
+- P1 PASS. b3 > 0 in all 24 cells with t3_rows >= 50 (t3_rows 138-170); b3 .0530-.0705 in
+  the 9 frontier cells (inside [.02, .12]); |b5| <= .010 in all 24 (max .0086); |b3| > |b5| 24/24.
+- P2 PASS. frac t3 > rho* .806-.953 (>= .70 in 9/9); frac t3 > t_pool .794-.953 (9/9);
+  frac t5 > rho* .490-.540 (inside [.35, .65], 9/9).
+- P3 PASS. n = 10000: A 12, B 4, A - B 8; n = 20000: A 8, B 3, A - B 5; both equal the
+  stored E0 - E3 wrong-row excess (39 - 31, 33 - 28) with A > B.
+- P4 PARTIALLY REFUTED. (a) status ok 24/24 but |t_pool3 - rho*_H| <= .01 fails in 4 of 24
+  (max .0137); (b) mean |t_pool3 - rho*_H| .0064 > mean |t_pool - rho*_H| .0030 REFUTED
+  (closer in 4 of 24); (c) PASS (K no_crossing 10/10, n = 200 undefined 20/20).
+- P5 PARTIALLY REFUTED. 11 of 12 subclaims hold: 1/2 E14_1.0 <= E5 (.00201 <= .00239,
+  .00251 <= .00327) and E15 <= E5 (.00163 <= .00239, .00314 <= .00327); 3/8 E14_1.0 <= E3
+  (.00205 <= .00257, .00211 <= .00265) and E15 <= E3 (.00195 <= .00257, .00223 <= .00265);
+  1/4 E14_1.0 >= E3 (.00332 >= .00286, .00304 >= .00258); fails E15 >= E3 at 1/4 n = 20000
+  (E15 .00249 < E3 .00258).
+- P6 PASS. Original K3 bound .002924 / .002620 below E0 .003592 / .003039 at n = 10000 /
+  20000; e0_passes_original_k3 false; survivors under K3' exactly E12_0.75 and E12_1.0.
+- P7 PARTIALLY REFUTED. No T57 arm survives under the original K3 (holds) and the
+  recalibrated-gate verdict is NEGATIVE (holds); but the prediction that E14_0.75 fails
+  K3' at n = 2000 is REFUTED (it passes K3' at all three n; it fails the 1/2 condition and
+  K5), and among E14_1.0 / E15 only E15 fails K3' (E14_1.0 fails K5 instead).
+
+## H. Reading (INFERENCE)
+
+- E3's rho = 1/4 advantage is a threshold level bias (+.05-.07) of the interior-law fit,
+  present at every rho and every n, not information about rho; it is why E3 is also the
+  worst arm at 1/2. Any unbiased boundary rule, E0 included, is above the original K3 bound
+  at 1/4 n = 10000/20000, so the original gate rejects the oracle rule itself.
+- Recalibrating K3 to the oracle boundary E0 (K3') lets the T56 pooled-boundary arms
+  E12_0.75 and E12_1.0 pass K1-K5 on the stored JSON; that is the repair T56 §K needed.
+- Shrinking the interior threshold toward t_pool (E14) removes the bias and recovers the
+  3/8 and 1/2 ordering, ending at the pooled boundary (E14_1.0 within one half row of K5);
+  the pooled three-moment boundary (E15) is less calibrated than the two-moment t_pool
+  because the m2 moment adds panel noise that does not shrink with n.
+- Scope: synthetic single seed, 70-cell frame, design-level pooled boundaries; no
+  empirical, causal or welfare claim.
+
+## I. Verification
+
+- `ruby ruby/rithm211/test_r66_t57_threshold_bias.rb`: 6 runs, 2872 assertions, 0 failures
+  (see `TEST_RECEIPT_T57.txt`).
+- `ruby ruby/bin/rithm verify`: 16/16 suites PASS (T42, T43, T44, T46/T49 exact, T48, T50-T57, SSM x3).
+- Python +0 B (no `.py` file touched); Rust crate untouched (0 lines); no workflow file touched.
+
+## J. Reproduction
+
+```
+ruby ruby/rithm211/r66_t57_study.rb                  # 70 cells, 226 s
+ruby ruby/rithm211/test_r66_t57_threshold_bias.rb    # 6 tests
+ruby ruby/bin/rithm verify                           # 16/16 suites
+```
+
+R66_T57_RESULTS.json sha256 6daa69a0156b733affe115805da42ce8992792c825296a681003050839d9f86c.
+
+## K. Next steps
+
+1. E14_1.0 and E15 each miss the recalibrated gate by one boundary only (K5 3/8 n = 2000
+   by .00005; K3' 1/4 n = 10000 by one wrong row): a pooled-boundary arm that also trims
+   the 3/8 n = 2000 cell (e.g. t_pool + (1 - lambda) t5 blend) is the nearest open lever.
+2. The t3 bias (+.05-.07) is a property of the boundary world H (q1 = s): a world with q1
+   strictly above s would tell whether the bias is boundary-specific; that is a new world
+   and needs its own stated question.
+3. E12 presumes exchangeable replicate rows; a single-sample version pooling over
+   agents/groups inside one row remains open.
